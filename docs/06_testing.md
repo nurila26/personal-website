@@ -23,7 +23,7 @@
 T-xx = automated (`tests/check_site.py`), M-xx = manual. The results of M-01…M-07 on the deployed site
 and the user test are recorded in section 4 and in `08_launch.md`.
 
-## 2. Automated tests (25 checks)
+## 2. Automated tests (26 checks)
 
 Run: `python3 build.py && python3 tests/check_site.py --browser`. Tools: Python, Playwright with Google Chrome
 (desktop 1366×900, mobile 375×812 touch, 320×640, JavaScript disabled).
@@ -55,6 +55,7 @@ Run: `python3 build.py && python3 tests/check_site.py --browser`. Tools: Python,
 | T-23 | Responsive | No horizontal scroll at 320 px |
 | T-24 | Dependability | Without JavaScript the navigation and content stay usable |
 | T-25 | Quality | No JavaScript console errors on 18 pages |
+| T-26 | Responsive | Desktop header stays on one line in all languages at 1200 and 1366 px (added after D-04) |
 
 **Run history:** run 1 — 23/25 (`docs/evidence/test-run-1.txt`); run 2 after fixes — 25/25
 (`test-run-2.txt`); final run after review fixes — see `test-run-final.txt`.
@@ -65,6 +66,7 @@ Run: `python3 build.py && python3 tests/check_site.py --browser`. Tools: Python,
 |---|---|---|---|---|---|
 | D-01 | T-09 | Kazakh card text "Өтken пәндер" mixed Latin and Cyrillic letters | Medium (visible typo, wrong for screen readers and search) | Retyped as "Өткен" | `f3b2312` |
 | D-02 | T-14 | Secret scanner reported its own regular expression as a secret (false positive) | Low (test defect) | Scanner excludes its own file | `f3b2312` |
+| D-04 | Visual review after dark redesign | Russian navigation wrapped onto two lines at 1366 px (label "Опыт и интересы" too long) | Low | Nav label shortened to "Опыт", menu collapses below 1100 px, regression test T-26 added | dark-theme commit |
 | D-03 | Visual review of mobile screenshot | Language switcher stretched across the full width inside the open mobile menu | Low (cosmetic) | `.lang-switch { align-self: flex-start }` | `557072e` |
 
 Further defects from the agentic review are listed in `07_ai_workflow.md`.

@@ -260,6 +260,30 @@ correct. The new design matches what I described; I checked that the text colour
 
 ---
 
+## Exchange 9 — Content from the study plan and a darker design (12:46–12:56)
+
+**Prompts (exact):**
+
+> в портфолио  нужно поменять все на мой РУП.Там все предметы которые я прошла на первом и втором курсе  и еще нудно добавить то что я сейчас прохожу.Жобалар нужно добавить мой проект StudySync который мы делала на вебке в прошом семестре с подругой.Нужно поменять хобби и белестер
+>
+> *(with a photo of my official study plan, RUP)*
+
+> приведи сайт к этому вайбу и сделай темнее ато светлый сайт какой то не интересный
+>
+> *(with a screenshot of my Pinterest moodboard: night skies, mountains, sunsets over the sea, bold motivational typography)*
+
+**Response:** the assistant asked for details it could not know (what StudySync does, the stack, my role, whether
+to name my teammate, names of the electives), then: listed all RUP courses with codes and descriptions
+(1st–2nd year completed, 5th semester in progress, electives included), added StudySync as a team project of two
+without my teammate's name, and created a dark "dusk over the lake" theme with an original illustration. It did
+not copy any picture from the moodboard. Defect D-04 (Russian menu on two lines) was found from a screenshot and
+covered by the new test T-26. Tests: 26/26.
+
+**My evaluation:** Course descriptions were drafted from course titles, so I checked them against what we
+actually studied. The dark design matches my moodboard much better.
+
+---
+
 ## AI-use record (summary)
 
 | Tool & date | Prompt summary | Output used | Problems found | Changes made | Verification sources |
@@ -271,3 +295,4 @@ correct. The new design matches what I described; I checked that the text colour
 | same (separate agent) | Code review | 12 findings | Wrong cookie claim, hidden content, small tap targets | 8 accepted, 3 corrected, 1 rejected | InfinityFree forum, Chrome measurements |
 | same | Apply review | Iteration 2 | Mobile layout glitch (D-03) | Fixed | Screenshots, tests 25/25 |
 | same | Dislike of design and text | Redesign "lotus & sea", professional texts | Kazakh text unnatural | Rewritten | Own reading, tests 25/25 |
+| same | RUP photo, StudySync, moodboard | Full course list, StudySync, dark theme | Course descriptions drafted from titles; RU menu wrapped (D-04) | Checked by me; fixed + test T-26 | RUP, screenshots, tests 26/26 |

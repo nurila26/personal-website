@@ -19,7 +19,7 @@ src/                files copied as-is into the release
   .htaccess         HTTPS redirect, UTF-8, 404 page, security headers (Apache/InfinityFree)
 build.py            static-site generator: validates content and renders dist/
 tests/
-  check_site.py     25 automated checks (static + browser)
+  check_site.py     26 automated checks (static + browser)
   screenshots.py    desktop/mobile screenshots of every page
 docs/               requirements, ethics, design, testing, AI workflow, launch evidence
   diagrams/         UML sources (PlantUML .puml, Mermaid .mmd) and rendered PNGs

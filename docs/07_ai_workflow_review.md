@@ -31,6 +31,7 @@ of the meaningful exchanges are in `03_AI_Evidence.pdf`. Summary:
 | E-5 | Debugging | Fix the failing checks | D-01 Kazakh typo, D-02 scanner false positive | — | Re-run 25/25 |
 | E-6 | Agentic review | Independent agent reviews code against requirements, security, a11y, maintainability | 12 findings | 1 rejected, 3 corrected | Each finding checked in code / test |
 | E-7 | Refactoring | Apply accepted findings | Commit `6a2056d` | — | Re-run 25/25 |
+| E-9 | Content + design | RUP photo, StudySync details, moodboard → darker | Full course list, StudySync, dark theme | D-04 menu wrap → T-26 | 26/26 |
 | E-8 | Owner review | Design and text not to my taste; Kazakh unnatural | Redesign "lotus & sea", professional texts (`f3a7ead`) | All 3 languages kept (requirement) | Re-run 25/25, own reading |
 
 **Context engineering.** Instead of a vague prompt ("make me a website"), the assistant always had:

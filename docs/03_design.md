@@ -118,28 +118,34 @@ files; the only client-side storage is one `localStorage` key (`lang`) with no p
 
 ## 6. Visual design
 
-After the prototype review (checkpoint #03) the visual identity was changed to **"lotus & sea"**: a calm, soft and
-serious style chosen by the owner. Lotus pink and leaf green give softness and comfort; deep sea blue gives
-seriousness and is used for all text, so readability is not affected.
+The visual identity went through two owner reviews:
 
-| Token | Colour | Use | Contrast on page background |
+1. **Iteration 1** — light "paper" theme (beige, navy, green). Owner: too strict.
+2. **Iteration 2** — light "lotus & sea" theme (soft pink, green, blue). Owner: still not interesting enough;
+   shared a moodboard (night skies, mountains, sunsets over the sea, bold motivational typography, sparkles) and
+   asked for a darker site.
+3. **Final** — dark **"dusk over the lake"** theme, inspired by (not copied from) the moodboard. No images from the
+   moodboard are used; all graphics are original SVG.
+
+| Token | Colour | Use | Contrast on background (#0d1726) |
 |---|---|---|---|
-| `--ink` | #16324a deep sea blue | headings, body text | 12.5 : 1 |
-| `--ink-soft` | #4a5d70 muted sea | secondary text | 6.4 : 1 |
-| `--accent` | #1f6170 sea teal | links, labels | 6.6 : 1 |
-| `--lotus` | #d98ca0 lotus pink | decoration only (petals, timeline dots) | not used for text |
-| `--leaf` | #7fa88c leaf green | decoration only (lily pads, tags) | not used for text |
+| `--ink` | #f4eef1 | headings, body text | 15.7 : 1 |
+| `--ink-soft` | #b8c3d3 | secondary text | 10.1 : 1 |
+| `--accent` | #9fd0ff sky blue | links | 11.1 : 1 |
+| `--lotus` | #f2a7bb sunset pink | labels, sparkles, active language | decorative / large text |
+| `--leaf` | #9fd3ad leaf green | tags, details | decorative |
 
-Elements: original SVG lotus on calm water with lily pads (home page), lotus logo, petal markers before section
-headings, a soft wave above the footer, gently floating lotus and drifting waves (switched off with
-`prefers-reduced-motion`). Exact contrast values are computed by test T-15.
+Elements: original SVG of a lotus on a mountain lake at dusk with twinkling stars; lotus logo; bold display
+headlines with a soft gradient; italic script kicker; ✦ sparkles before section headings; a motto band
+("Calm mind. Clear requirements. Steady growth."); faint star field in the background; glowing timeline dots.
+All animations are switched off with `prefers-reduced-motion`. Values computed by test T-15.
 
 ## 7. Reuse and licences
 
 | Component | Source | Licence |
 |---|---|---|
 | All HTML/CSS/JS, `build.py` | Written for this project with AI assistance, reviewed by the owner | MIT (see `LICENSE`) |
-| Lotus logo, favicon, lotus-on-water illustration, petal marker, footer wave | Original SVG drawn in code for this project | MIT |
+| Lotus logo, favicon, lotus-on-lake-at-dusk illustration, star field, footer wave | Original SVG/CSS drawn in code for this project | MIT |
 | Fonts | Operating-system fonts (Segoe UI, Roboto, Georgia…) — not distributed | Licensed with the OS |
 | Python standard library (`json`, `html`, `pathlib`) | python.org | PSF License |
 | No photographs, icon packs or third-party libraries are used. | | |
