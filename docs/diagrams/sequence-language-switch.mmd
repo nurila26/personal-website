@@ -1,0 +1,28 @@
+%% T3 — Sequence diagram: switching language and returning to the root URL (Mermaid source)
+sequenceDiagram
+    autonumber
+    actor V as Visitor
+    participant B as Browser
+    participant S as InfinityFree (Apache)
+    participant JS as main.js
+    participant LS as localStorage
+
+    V->>B: Open https://<site>/en/education.html
+    B->>S: GET /en/education.html
+    S-->>B: 200 HTML (lang="en", UTF-8)
+    B->>JS: run (defer)
+    JS->>LS: setItem("lang","en")
+    V->>B: Click "ҚАЗ" in language switcher
+    JS->>LS: setItem("lang","kk")
+    B->>S: GET /kk/education.html (same page, other language)
+    S-->>B: 200 HTML (lang="kk")
+    Note over V,B: Visitor stays on the Education page (AC-02)
+    V->>B: Later opens https://<site>/
+    B->>S: GET /index.html
+    S-->>B: 200 root page with inline redirect script
+    B->>LS: getItem("lang") → "kk"
+    B->>S: GET /kk/index.html (location.replace)
+    S-->>B: 200 Kazakh home page (AC-03)
+    alt localStorage empty or blocked
+        B->>B: use navigator.languages, else default "kk"
+    end

@@ -1,0 +1,37 @@
+@startuml use-case
+' T3 — Use-case diagram (PlantUML source)
+left to right direction
+skinparam actorStyle awesome
+skinparam packageStyle rectangle
+
+actor "Visitor" as V
+actor "Teacher / TA" as T
+actor "Recruiter" as R
+actor "Owner (Nurila)" as O
+T --|> V
+R --|> V
+
+rectangle "Personal website (static, InfinityFree)" {
+  usecase "UC-01 Read introduction" as UC1
+  usecase "UC-02 View education" as UC2
+  usecase "UC-03 Browse portfolio\n(subjects, projects)" as UC3
+  usecase "UC-04 View activities & plans" as UC4
+  usecase "UC-05 Switch language\n(KK / RU / EN)" as UC5
+  usecase "UC-06 Open contact links\n& privacy statement" as UC6
+  usecase "UC-07 Recover from\nbroken URL (404)" as UC7
+  usecase "UC-08 Update content\n& rebuild" as UC8
+  usecase "UC-09 Deploy release\n(FTP / File Manager)" as UC9
+}
+
+V --> UC1
+V --> UC2
+V --> UC3
+V --> UC4
+V --> UC5
+V --> UC6
+V --> UC7
+O --> UC8
+O --> UC9
+UC1 .> UC5 : <<extend>>
+UC8 .> UC9 : <<precedes>>
+@enduml

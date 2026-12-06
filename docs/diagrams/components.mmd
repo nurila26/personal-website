@@ -1,0 +1,32 @@
+%% T3 — Component diagram (Mermaid flowchart used as a component view)
+flowchart LR
+    subgraph Dev["Development (owner's computer / Git repository)"]
+        C1["content/kk.json"]
+        C2["content/ru.json"]
+        C3["content/en.json"]
+        BP["build.py<br/>«component» generator<br/>load_content() · validate()<br/>render_page() · render_404() · render_root()"]
+        SRC["src/<br/>assets/style.css · main.js · favicon.svg<br/>.htaccess"]
+        T["tests/check_site.py<br/>«component» automated checks"]
+    end
+
+    subgraph Release["dist/ (release artefact)"]
+        R0["index.html (root redirect)"]
+        RK["kk/*.html"]
+        RR["ru/*.html"]
+        RE["en/*.html"]
+        R4["404.html"]
+        RA["assets/"]
+    end
+
+    subgraph Host["InfinityFree hosting (htdocs/)"]
+        AP["Apache + .htaccess<br/>HTTPS redirect · charset · headers · ErrorDocument"]
+    end
+
+    Browser(["Visitor's browser<br/>localStorage: lang"])
+
+    C1 & C2 & C3 --> BP
+    SRC --> BP
+    BP --> R0 & RK & RR & RE & R4 & RA
+    T -. checks .-> Release
+    Release -- "FTP / File Manager upload" --> AP
+    AP -- "HTTPS" --> Browser
