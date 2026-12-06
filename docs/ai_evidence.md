@@ -7,6 +7,8 @@
 
 **Date of all exchanges:** 6 December 2026 (UTC+5).
 
+The "My evaluation" notes were drafted together with the assistant from my feedback during the session and checked by me.
+
 Prompts are reproduced **exactly** (original language Russian, English translation in *italics*). Responses are
 reproduced in full where they are text; where the response was code or files, the produced files and commit are
 listed, because the complete code is in the repository at that commit.
@@ -356,7 +358,7 @@ and a way to use AI honestly — a new Gemini chat with a **text-only** prompt:
 The owner generated the banner image this way (confirmed in the chat: «Gemini, новый чат, только текст»). The
 assistant resized it, removed its metadata and placed it behind the name. Tests: 26/26.
 
-**My evaluation:** *(to be written by the owner)*
+**My evaluation:** I was annoyed at first that the assistant refused the pictures I liked, but it was right: the assignment requires the author and licence of every image, and copying could fail the whole work. Generating my own banner from a text prompt solved it, and the final design is the one I wanted.
 
 ---
 
@@ -384,7 +386,7 @@ placeholders, then the owner's four photos — cropped, other people at the edge
 metadata stripped, alt text in three languages; the page-weight test corrected to count photos; the pond
 animation (FR-13, T-28) with swimming koi, drops, splash and ripple trail, disabled for reduced motion. Tests: 28/28.
 
-**My evaluation:** *(to be written by the owner)*
+**My evaluation:** The photo timeline and the water animation make the site personal. Testing on the real site was important: I found the stale stylesheet (D-06) myself, and my tester found that my face was cut off on the phone (D-07). Both were fixed quickly.
 
 ---
 

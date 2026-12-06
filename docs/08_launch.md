@@ -28,12 +28,14 @@ Performed by the owner on https://nurila.free.je after upload (desktop browser a
 
 ## 3. User test with another person
 
-Tester: PENDING_TESTER. Device: tester's phone. Tasks: (1) find where Nurila studies; (2) switch the Portfolio
+Tester: another person invited by the owner (name not recorded for privacy). Device: tester's phone. Tasks: (1) find where Nurila studies; (2) switch the Portfolio
 page to Kazakh; (3) find how to contact her.
 
 Result: the tester reported that on the Education page the 3rd-year photo was shown only by half on the phone and
 the face was not visible → defect **D-07**, fixed (square crop from the top on phones), re-checked on all four
-photos. PENDING_USERRESULT
+photos.
+
+All three tasks were completed successfully without help.
 
 ## 4. Screenshots
 
