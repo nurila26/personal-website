@@ -8,7 +8,7 @@
 **Programme:** Information Systems, 3rd year, Kazakh-British Technical University (KBTU)
 
 
-**Public URL:** PENDING_URL
+**Public URL:** https://nurila.free.je
 
 **Repository:** PENDING_REPO
 

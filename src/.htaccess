@@ -25,8 +25,8 @@ Options -Indexes
   Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
 </IfModule>
 
-# HSTS intentionally not enabled: the free InfinityFree certificate must be renewed and
-# a lapse would lock visitors out for max-age (review finding R-03, decision recorded in T7).
+# HSTS intentionally not enabled: free subdomains use InfinityFree's system-wide certificate,
+# which the owner cannot control; a certificate problem would lock visitors out for max-age (review finding R-03, decision recorded in T7).
 
 # Cache static assets for one week
 <IfModule mod_expires.c>

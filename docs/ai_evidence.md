@@ -215,7 +215,7 @@ meaning of every finding is unchanged.)*
 
 **My evaluation and decisions:** see the table in the report, T7 §3. In short — **accepted:** R-01, R-02, R-04,
 R-06, R-09, R-10, R-11, R-12; **corrected:** R-03 (removed all inline scripts instead of using a hash; did **not**
-enable HSTS because the free certificate could lapse), R-05, R-08; **rejected:** R-07 (explicit language list is
+enable HSTS because the certificate is controlled by the host, not by me), R-05, R-08; **rejected:** R-07 (explicit language list is
 safer and simpler for three fixed languages). I verified R-01 in InfinityFree's own forum article and reproduced
 R-02 and R-04 in Chrome (`docs/evidence/review-verification.txt`).
 

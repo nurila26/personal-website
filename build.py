@@ -23,7 +23,7 @@ DIST = ROOT / "dist"
 # Order of languages in the switcher and order of pages in the navigation.
 LANGS = ["kk", "ru", "en"]
 PAGES = ["index", "education", "portfolio", "activities", "plans", "contact"]
-SITE_URL = os.environ.get("SITE_URL", "https://nurila.freedev.app").rstrip("/")  # public HTTPS address
+SITE_URL = os.environ.get("SITE_URL", "https://nurila.free.je").rstrip("/")  # public HTTPS address
 LAYOUTS = {"grid", "list", "timeline"}
 SAFE_HREF = re.compile(r"^(https://|mailto:)|^[\w-]+\.html(#[\w-]+)?$")
 SAFE_ID = re.compile(r"^[a-z][\w-]*$")

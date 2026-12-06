@@ -66,7 +66,7 @@ Prompt (exact):
 
 | ID | Agent's suggestion | What I did instead and why |
 |---|---|---|
-| R-03 | Remove `'unsafe-inline'` from CSP using a SHA-256 hash for the inline script; add `object-src 'none'`; **add HSTS** | Removed **all** inline scripts (root redirect moved to `assets/root.js`; class switch moved into `main.js`, loaded in `<head>`), so no hash is needed; added `object-src 'none'`. **HSTS not enabled:** the free InfinityFree certificate must be renewed periodically; if it lapses, HSTS would make the site completely unreachable for a year for returning visitors. Risk documented instead. |
+| R-03 | Remove `'unsafe-inline'` from CSP using a SHA-256 hash for the inline script; add `object-src 'none'`; **add HSTS** | Removed **all** inline scripts (root redirect moved to `assets/root.js`; class switch moved into `main.js`, loaded in `<head>`), so no hash is needed; added `object-src 'none'`. **HSTS not enabled:** the HTTPS certificate of a free subdomain is a system-wide certificate controlled by InfinityFree, not by me; if it ever fails or lapses, HSTS would make the site completely unreachable for returning visitors for a year. Risk documented instead. |
 | R-05 | Make the build fail while `SITE_URL` is a placeholder | Added `hreflang="x-default"` and `og:url`; `SITE_URL` can be set by environment variable and is set to the real subdomain for the release build. Failing the build would block local development, which needs no public URL. |
 | R-08 | "Source code on GitHub" points to the profile, not a repository; also check e-mail spelling | Label changed to "My GitHub profile" until the repository is public, then the link points to the repository. E-mail spelling `n_onggarova@kbtu.kz` is exactly as given by the owner. |
 

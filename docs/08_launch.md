@@ -5,8 +5,8 @@
 | Item | Value |
 |---|---|
 | Hosting | InfinityFree, free plan (no purchases) |
-| Public URL | PENDING_URL |
-| HTTPS | Free SSL certificate issued in the InfinityFree panel; HTTP → HTTPS redirect in `.htaccess` |
+| Public URL | https://nurila.free.je |
+| HTTPS | Free subdomains are automatically protected by InfinityFree's system-wide SSL certificate (custom certificates are no longer offered for them); HTTP → HTTPS redirect in `.htaccess` |
 | Upload method | InfinityFree File Manager → `htdocs/` → *Upload & Unzip* of the release archive (`dist/` contents incl. `.htaccess`) |
 | Release | Git tag `v1.0`, final commit `PENDING_COMMIT` |
 | Launch date | 2026-12-06 |
@@ -38,7 +38,7 @@ PENDING_LIVE_SCREENSHOTS
 
 - InfinityFree's browser security system adds a JavaScript check and a `__test` cookie; some bots, link
   previewers and command-line tools (e.g. `curl`) receive the check page instead of the site.
-- Free SSL certificates must be renewed periodically; for this reason HSTS is not enabled.
+- The SSL certificate of a free subdomain is a system-wide certificate managed by InfinityFree; the owner cannot install or renew it, so HSTS is not enabled.
 - `mod_headers` support on free accounts is not guaranteed; the security headers in `.htaccess` are applied only
   if the host allows them.
 - Free plans have daily hit limits and can be suspended for inactivity.
@@ -52,7 +52,7 @@ At the start I gave the assistant the assignment PDF and a few lines about mysel
 
 The first usable version appeared quickly, but it was not the final product. The structure changed several times. The design moved from "one long page" to six pages per language, because each page needs its own title, URL and `lang` attribute. The content moved out of HTML into one JSON file per language, so translations cannot drift apart: the build stops if a page, a section or a button text is missing in any language.
 
-What I verified: I read all three language versions myself and corrected wording that sounded like a direct translation. The automated tests checked 25 things, from links and language switching to contrast and page width on a phone. They found a typo I would never have seen — the Kazakh word "Өткен" had been typed with Latin letters. The independent AI review then found problems that the tests had missed: the privacy statement promised "no cookies", although InfinityFree itself sets a `__test` cookie, and if the JavaScript file failed to load, the page content would stay invisible. I did not accept every suggestion. I rejected automatic language discovery because it adds complexity for three fixed languages, and I did not enable HSTS, because the free SSL certificate could lapse and lock visitors out. Checking these suggestions myself — in the InfinityFree forum and by blocking the script in the browser — taught me that AI output, including an AI review, is a hypothesis that needs evidence.
+What I verified: I read all three language versions myself and corrected wording that sounded like a direct translation. The automated tests checked 25 things, from links and language switching to contrast and page width on a phone. They found a typo I would never have seen — the Kazakh word "Өткен" had been typed with Latin letters. The independent AI review then found problems that the tests had missed: the privacy statement promised "no cookies", although InfinityFree itself sets a `__test` cookie, and if the JavaScript file failed to load, the page content would stay invisible. I did not accept every suggestion. I rejected automatic language discovery because it adds complexity for three fixed languages, and I did not enable HSTS, because the HTTPS certificate of my free subdomain is controlled by the host, and any problem with it would lock visitors out. Checking these suggestions myself — in the InfinityFree forum and by blocking the script in the browser — taught me that AI output, including an AI review, is a hypothesis that needs evidence.
 
 Remaining limitations: the site depends on a free host with an anti-bot check, hit limits and certificates that need renewal; security headers may not be applied on the free plan; there are no project pages except this one; and the Kazakh text was checked by me, not by a professional editor.
 
