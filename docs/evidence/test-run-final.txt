@@ -9,10 +9,10 @@ PASS  T-08  No phone numbers, ID numbers or grades on any page (privacy)
 PASS  T-09  No words that mix Latin and Cyrillic letters (translation typos)            
 PASS  T-10  No placeholder text                                                         
 PASS  T-11  Kazakh-specific letters present in Kazakh pages (UTF-8 intact)              found іғқңүұәө
-PASS  T-12  Page weight (largest HTML + all assets) < 200 KB                            21.5 KB
+PASS  T-12  Page weight (largest HTML + all assets) < 200 KB                            25.3 KB
 PASS  T-13  .htaccess forces HTTPS, UTF-8 and custom 404                                
 PASS  T-14  No secrets committed in the repository                                      
-PASS  T-15  Text colour pairs meet WCAG AA contrast 4.5:1                               ink/paper=14.7, ink-soft/paper=7.4, accent/paper=5.7, ink-soft/card=8.0, accent/card=6.2, ink-soft/paper-2=6.7, accent/paper-2=5.2
+PASS  T-15  Text colour pairs meet WCAG AA contrast 4.5:1                               ink/paper=12.5, ink-soft/paper=6.4, accent/paper=6.6, ink-soft/card=6.8, accent/card=7.0, ink-soft/paper-2=5.8, accent/paper-2=6.0
 PASS  T-16  AC-02: EN Education → click ҚАЗ → KK Education with lang=kk                 
 PASS  T-17  AC-03: after choosing RU, root URL opens Russian home                       
 PASS  T-18  FR-09: first visit with Russian browser opens /ru/                          

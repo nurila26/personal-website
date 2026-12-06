@@ -29,6 +29,53 @@ SAFE_HREF = re.compile(r"^(https://|mailto:)|^[\w-]+\.html(#[\w-]+)?$")
 SAFE_ID = re.compile(r"^[a-z][\w-]*$")
 
 
+LOTUS_MARK = (
+    '<rect width="64" height="64" rx="18" fill="#16324a"/><g transform="translate(32 44)">'
+    '<path d="M0 0C-16-4-24-14-24-20C-14-20-5-12 0 0z" fill="#f6dde4"/>'
+    '<path d="M0 0C16-4 24-14 24-20C14-20 5-12 0 0z" fill="#f6dde4"/>'
+    '<path d="M0 0C-9-8-11-20-7-30C-2-22 1-10 0 0z" fill="#e7a9b9"/>'
+    '<path d="M0 0C9-8 11-20 7-30C2-22-1-10 0 0z" fill="#e7a9b9"/>'
+    '<path d="M0 0C-5-10-5-24 0-34C5-24 5-10 0 0z" fill="#d98ca0"/></g>'
+    '<path d="M12 50q5-3 10 0t10 0 10 0 10 0" stroke="#7fa88c" stroke-width="2.5" fill="none" stroke-linecap="round"/>'
+)
+
+# Original illustration drawn for this site: lotus on calm water with lily pads (decorative).
+HERO_ART = """<svg viewBox="0 0 400 330" focusable="false">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdf3f5"/><stop offset="1" stop-color="#e6f0f5"/></linearGradient>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bcd5e2"/><stop offset="1" stop-color="#7fa7bf"/></linearGradient>
+    <linearGradient id="petalA" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#f7e3e9"/><stop offset="1" stop-color="#e9aebe"/></linearGradient>
+    <linearGradient id="petalB" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#f3d0da"/><stop offset="1" stop-color="#d98ca0"/></linearGradient>
+    <clipPath id="frame"><rect x="0" y="0" width="400" height="330" rx="160"/></clipPath>
+  </defs>
+  <g clip-path="url(#frame)">
+    <rect width="400" height="330" fill="url(#sky)"/>
+    <circle cx="300" cy="78" r="34" fill="#fbe3e9"/>
+    <rect y="196" width="400" height="140" fill="url(#sea)"/>
+    <path class="wave-a" d="M-20 214q30-10 60 0t60 0 60 0 60 0 60 0 60 0 60 0 60 0" stroke="#e6f0f5" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/>
+    <path class="wave-b" d="M-20 252q25-8 50 0t50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0" stroke="#d3e3ec" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".7"/>
+    <path class="wave-a" d="M-20 292q35-10 70 0t70 0 70 0 70 0 70 0 70 0" stroke="#c9dce7" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".6"/>
+    <ellipse cx="74" cy="262" rx="46" ry="15" fill="#8fb59a"/><path d="M74 262l40 2-34 10z" fill="#7fa7bf"/>
+    <ellipse cx="320" cy="286" rx="38" ry="12" fill="#9fc2a8"/><path d="M320 286l-36-2 30 10z" fill="#7fa7bf"/>
+    <ellipse cx="272" cy="232" rx="24" ry="7" fill="#a9c9b1"/>
+    <g class="lotus-float">
+      <ellipse cx="200" cy="232" rx="78" ry="16" fill="#7fa88c"/>
+      <ellipse cx="200" cy="229" rx="70" ry="12" fill="#97bca2"/>
+      <g transform="translate(200 226)">
+        <path d="M0 0C-50-4-86-30-92-54C-58-52-22-30 0 0z" fill="url(#petalA)"/>
+        <path d="M0 0C50-4 86-30 92-54C58-52 22-30 0 0z" fill="url(#petalA)"/>
+        <path d="M0 0C-36-14-54-52-48-86C-26-66-6-36 0 0z" fill="url(#petalA)"/>
+        <path d="M0 0C36-14 54-52 48-86C26-66 6-36 0 0z" fill="url(#petalA)"/>
+        <path d="M0 0C-24-22-30-64-18-104C-4-76 4-40 0 0z" fill="url(#petalB)"/>
+        <path d="M0 0C24-22 30-64 18-104C4-76-4-40 0 0z" fill="url(#petalB)"/>
+        <path d="M0 0C-14-30-14-80 0-118C14-80 14-30 0 0z" fill="#d98ca0"/>
+        <path d="M0-6C-4-34-4-70 0-100C4-70 4-34 0-6z" fill="#e7a9b9" opacity=".7"/>
+      </g>
+    </g>
+  </g>
+</svg>"""
+
+
 def esc(text: str) -> str:
     return html.escape(str(text), quote=True)
 
@@ -151,10 +198,12 @@ def render_page(lang: str, page: str, data: dict[str, dict]) -> str:
         f'<link rel="alternate" hreflang="{l}" href="{SITE_URL}/{l}/{fname}">' for l in LANGS
     ) + f'\n<link rel="alternate" hreflang="x-default" href="{SITE_URL}/">'
 
-    hero = ""
-    if page == "index":
-        hero = render_hero(doc)
     lead = f'<p class="lead">{esc(p["lead"])}</p>' if p.get("lead") else ""
+    if page == "index":
+        head = render_hero(doc, p["h1"], lead)
+    else:
+        head = f'<header class="page-head"><h1>{esc(p["h1"])}</h1>{lead}</header>'
+
 
     return f"""<!DOCTYPE html>
 <html lang="{lang}" class="no-js">
@@ -168,7 +217,7 @@ def render_page(lang: str, page: str, data: dict[str, dict]) -> str:
 <meta property="og:description" content="{esc(p["description"])}">
 <meta property="og:locale" content="{esc(doc["og_locale"])}">
 <meta property="og:url" content="{SITE_URL}/{lang}/{fname}">
-<meta name="theme-color" content="#14213d">
+<meta name="theme-color" content="#16324a">
 <link rel="canonical" href="{SITE_URL}/{lang}/{fname}">
 {alternates}
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
@@ -180,7 +229,7 @@ def render_page(lang: str, page: str, data: dict[str, dict]) -> str:
 <header class="site-header">
   <div class="wrap site-header__inner">
     <a class="brand" href="index.html" aria-label="{esc(doc["site_name"])} — {esc(doc["pages"]["index"]["nav"])}">
-      <span class="brand__mark" aria-hidden="true">NO</span>
+      <svg class="brand__mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">{LOTUS_MARK}</svg>
       <span class="brand__name">{esc(doc["site_name"])}</span>
     </a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
@@ -199,15 +248,12 @@ def render_page(lang: str, page: str, data: dict[str, dict]) -> str:
 </header>
 <main id="main" tabindex="-1">
   <div class="wrap">
-    {hero}
-    <header class="page-head{' page-head--home' if page == 'index' else ''}">
-      <h1>{esc(p["h1"])}</h1>
-      {lead}
-    </header>
+    {head}
     {render_sections(p.get("sections", []), ui)}
   </div>
 </main>
 <footer class="site-footer">
+  <svg class="site-footer__wave" viewBox="0 0 1440 40" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 22C120 6 240 6 360 18s240 22 360 10 240-26 360-18 240 22 360 14V40H0z"/></svg>
   <div class="wrap site-footer__inner">
     <p>© 2026 {esc(doc["site_name"])}. {esc(ui["footer"])}</p>
     <p><a href="contact.html#privacy">{esc(ui["privacy_link"])}</a> · <a href="https://github.com/nurila26" target="_blank" rel="noopener noreferrer">GitHub<span class="visually-hidden"> ({esc(ui["new_tab"])})</span></a></p>
@@ -218,7 +264,7 @@ def render_page(lang: str, page: str, data: dict[str, dict]) -> str:
 """
 
 
-def render_hero(doc: dict) -> str:
+def render_hero(doc: dict, h1: str, lead: str) -> str:
     h = doc["hero"]
     facts = "".join(
         f'<li><span class="fact__value">{esc(f["value"])}</span><span class="fact__label">{esc(f["label"])}</span></li>'
@@ -226,21 +272,12 @@ def render_hero(doc: dict) -> str:
     )
     return f"""<section class="hero" aria-label="{esc(h["label"])}">
       <div class="hero__text">
-        <p class="hero__kicker reveal">{esc(h["kicker"])}</p>
+        <p class="hero__kicker">{esc(h["kicker"])}</p>
+        <h1>{esc(h1)}</h1>
+        {lead}
         <ul class="facts reveal" role="list">{facts}</ul>
       </div>
-      <figure class="hero__chart reveal" aria-hidden="true">
-        <svg viewBox="0 0 240 160" focusable="false">
-          <g class="chart-grid"><line x1="20" y1="140" x2="230" y2="140"/><line x1="20" y1="100" x2="230" y2="100"/><line x1="20" y1="60" x2="230" y2="60"/><line x1="20" y1="20" x2="230" y2="20"/></g>
-          <g class="chart-bars">
-            <rect x="32" y="110" width="22" height="30" rx="3"/><rect x="72" y="92" width="22" height="48" rx="3"/>
-            <rect x="112" y="76" width="22" height="64" rx="3"/><rect x="152" y="52" width="22" height="88" rx="3"/>
-            <rect x="192" y="30" width="22" height="110" rx="3"/>
-          </g>
-          <polyline class="chart-line" points="43,100 83,84 123,70 163,44 203,22"/>
-          <circle class="chart-dot" cx="203" cy="22" r="5"/>
-        </svg>
-      </figure>
+      <figure class="hero__art" aria-hidden="true">{HERO_ART}</figure>
     </section>"""
 
 
