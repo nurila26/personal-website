@@ -10,15 +10,28 @@
 | Upload method | InfinityFree File Manager → `htdocs/` → *Upload & Unzip* of the release archive (`dist/` contents incl. `.htaccess`) |
 | Release | Git tag `v1.0`, final commit `PENDING_COMMIT` |
 | Launch date | 2026-12-06 |
-| Repository | PENDING_REPO |
+| Repository | https://github.com/nurila26/personal-website |
 
 ## 2. Post-deployment checks (manual tests on the public URL)
 
-PENDING_MANUAL
+Performed by the owner on https://nurila.free.je after upload (desktop browser and own phone).
+
+| ID | Check | Result |
+|---|---|---|
+| M-01 | Every page opens in all three languages; facts are correct | PENDING_M01 |
+| M-02 | Language switch on each page keeps the same page (phone) | PENDING_M02 |
+| M-03 | Kazakh letters ә ғ қ ң ө ұ ү һ і display correctly | PENDING_M03 |
+| M-04 | Mobile menu opens and closes | PENDING_M04 |
+| M-05 | Keyboard: first Tab shows "Skip to content", focus visible | PENDING_M05 |
+| M-06 | Wrong URL shows the trilingual 404 page | PENDING_M06 |
+| M-07 | `http://` redirects to `https://`, padlock shown | PENDING_M07 |
 
 ## 3. User test with another person
 
-PENDING_USERTEST
+Tester: PENDING_TESTER. Device: tester's phone. Tasks: (1) find where Nurila studies; (2) switch the Portfolio
+page to Kazakh; (3) find how to contact her.
+
+Result: PENDING_USERRESULT
 
 ## 4. Screenshots
 
@@ -32,7 +45,6 @@ PENDING_USERTEST
 
 ![Custom 404 page](evidence/404.png)
 
-PENDING_LIVE_SCREENSHOTS
 
 ## 5. Hosting limitations
 

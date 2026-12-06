@@ -10,7 +10,7 @@
 
 **Public URL:** https://nurila.free.je
 
-**Repository:** PENDING_REPO
+**Repository:** https://github.com/nurila26/personal-website
 
 **Final commit / release:** PENDING_COMMIT, tag `v1.0`
 
