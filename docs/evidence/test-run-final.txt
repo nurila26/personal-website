@@ -1,0 +1,27 @@
+PASS  T-01  All 18 language pages exist                                                 
+PASS  T-02  <html lang> matches folder and UTF-8 declared                               
+PASS  T-03  Unique titles, one <h1>, meta description and viewport on every page        
+PASS  T-04  All internal links and anchors resolve                                      
+PASS  T-05  Language switcher on every page points to the same page in other languages  
+PASS  T-06  Main navigation with all 6 pages on every page                              
+PASS  T-07  Skip link, alt on images, target=_blank links have rel=noopener             
+PASS  T-08  No phone numbers, ID numbers or grades on any page (privacy)                
+PASS  T-09  No words that mix Latin and Cyrillic letters (translation typos)            
+PASS  T-10  No placeholder text                                                         
+PASS  T-11  Kazakh-specific letters present in Kazakh pages (UTF-8 intact)              found іғқңүұәө
+PASS  T-12  Page weight (largest HTML + all assets) < 200 KB                            21.5 KB
+PASS  T-13  .htaccess forces HTTPS, UTF-8 and custom 404                                
+PASS  T-14  No secrets committed in the repository                                      
+PASS  T-15  Text colour pairs meet WCAG AA contrast 4.5:1                               ink/paper=14.7, ink-soft/paper=7.4, accent/paper=5.7, ink-soft/card=8.0, accent/card=6.2, ink-soft/paper-2=6.7, accent/paper-2=5.2
+PASS  T-16  AC-02: EN Education → click ҚАЗ → KK Education with lang=kk                 
+PASS  T-17  AC-03: after choosing RU, root URL opens Russian home                       
+PASS  T-18  FR-09: first visit with Russian browser opens /ru/                          
+PASS  T-19  AC-06: first Tab focuses visible 'Skip to content' link                     
+PASS  T-20  AC-09: 404 page has 3 language blocks with home links                       
+PASS  T-21  NFR-01: no horizontal scroll at 375 px on all 18 pages                      
+PASS  T-22  AC-05: mobile menu opens, aria-expanded=true, tap targets ≥ 44 px           
+PASS  T-23  NFR-01: no horizontal scroll at 320 px                                      
+PASS  T-24  Graceful failure: without JavaScript nav is visible and content readable    
+PASS  T-25  No JavaScript console errors on 18 pages                                    
+
+25/25 checks passed

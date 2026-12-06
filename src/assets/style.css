@@ -202,7 +202,7 @@ h1 { font-size: clamp(2rem, 4.5vw + .5rem, 3.3rem); margin: 0 0 .8rem; font-weig
   .nav-list { flex-direction: column; }
   .nav-list a { width: 100%; padding: 0 .5rem; }
   .nav-list a[aria-current="page"] { box-shadow: inset 3px 0 0 var(--accent); padding-left: .9rem; }
-  .lang-switch ul { align-self: flex-start; }
+  .lang-switch { align-self: flex-start; }
   .facts { grid-template-columns: 1fr 1fr; }
   .page-head { padding-top: 2rem; }
 }
