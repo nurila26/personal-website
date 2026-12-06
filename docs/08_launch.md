@@ -18,20 +18,22 @@ Performed by the owner on https://nurila.free.je after upload (desktop browser a
 
 | ID | Check | Result |
 |---|---|---|
-| M-01 | Every page opens in all three languages; facts are correct | PENDING_M01 |
-| M-02 | Language switch on each page keeps the same page (phone) | PENDING_M02 |
-| M-03 | Kazakh letters ә ғ қ ң ө ұ ү һ і display correctly | PENDING_M03 |
-| M-04 | Mobile menu opens and closes | PENDING_M04 |
-| M-05 | Keyboard: first Tab shows "Skip to content", focus visible | PENDING_M05 |
-| M-06 | Wrong URL shows the trilingual 404 page | PENDING_M06 |
-| M-07 | `http://` redirects to `https://`, padlock shown | PENDING_M07 |
+| M-01 | Every page opens in all three languages; facts are correct | Pass (2026-12-06) |
+| M-02 | Language switch on each page keeps the same page (phone) | Pass (2026-12-06) |
+| M-03 | Kazakh letters ә ғ қ ң ө ұ ү һ і display correctly | Pass (2026-12-06) |
+| M-04 | Mobile menu opens and closes | Pass (2026-12-06) |
+| M-05 | Keyboard: first Tab shows "Skip to content", focus visible | Pass (2026-12-06) |
+| M-06 | Wrong URL shows the trilingual 404 page | Pass (2026-12-06) |
+| M-07 | `http://` redirects to `https://`, padlock shown | Pass (2026-12-06) |
 
 ## 3. User test with another person
 
 Tester: PENDING_TESTER. Device: tester's phone. Tasks: (1) find where Nurila studies; (2) switch the Portfolio
 page to Kazakh; (3) find how to contact her.
 
-Result: PENDING_USERRESULT
+Result: the tester reported that on the Education page the 3rd-year photo was shown only by half on the phone and
+the face was not visible → defect **D-07**, fixed (square crop from the top on phones), re-checked on all four
+photos. PENDING_USERRESULT
 
 ## 4. Screenshots
 
@@ -44,6 +46,16 @@ Result: PENDING_USERRESULT
 ![Contact and privacy statement, English, desktop](evidence/en-contact-desktop.png)
 
 ![Custom 404 page](evidence/404.png)
+
+Screenshots of the **deployed** site taken by the owner on 2026-12-06:
+
+![Live site — Education page, desktop (https://nurila.free.je/kk/education.html)](evidence/live-education-desktop.jpg)
+
+![Live site — Portfolio page, desktop](evidence/live-portfolio-desktop.jpg)
+
+![Live site — Home page on the owner's phone](evidence/live-home-mobile.jpg)
+
+![Live site — Education timeline on the owner's phone (before fix D-07)](evidence/live-education-mobile.jpg)
 
 
 ## 5. Hosting limitations

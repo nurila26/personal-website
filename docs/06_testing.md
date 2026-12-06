@@ -70,6 +70,7 @@ Run: `python3 build.py && python3 tests/check_site.py --browser`. Tools: Python,
 |---|---|---|---|---|---|
 | D-01 | T-09 | Kazakh card text "Өтken пәндер" mixed Latin and Cyrillic letters | Medium (visible typo, wrong for screen readers and search) | Retyped as "Өткен" | `f3b2312` |
 | D-02 | T-14 | Secret scanner reported its own regular expression as a secret (false positive) | Low (test defect) | Scanner excludes its own file | `f3b2312` |
+| D-07 | User test U-01 (another person, on a phone) | On the Education page the 3rd-year photo was cropped to a landscape frame from the centre, so the face was cut off | Medium | Photos cropped from the top (`object-position: 50% 22%`), square frame on phones; all four photos re-checked at 390 px | D-07 commit |
 | D-06 | Owner's manual check of the deployed site (M-01) | After re-uploading, https://nurila.free.je showed the new HTML with the **old** stylesheet: browsers kept `style.css` from the first upload for 7 days because of the cache rule in `.htaccess` | High (site looked broken) | Asset URLs now carry a content hash (`style.css?v=…`, `main.js?v=…`), HTML is sent with `Cache-Control: no-cache` | cache-busting commit |
 | D-05 | T-23 after sakura redesign | Decorative sun circle and long uppercase headings (e.g. "КОНФИДЕНЦИАЛЬНОСТИ") caused horizontal scroll at 320 px | Medium | Decoration hidden on small screens, headings may break/hyphenate, `overflow-x: clip` on `main`; T-23 extended to all 18 pages | `636e4fb` |
 | D-04 | Visual review after dark redesign | Russian navigation wrapped onto two lines at 1366 px (label "Опыт и интересы" too long) | Low | Nav label shortened to "Опыт", menu collapses below 1100 px, regression test T-26 added | dark-theme commit |
@@ -81,14 +82,14 @@ Further defects from the agentic review are listed in `07_ai_workflow.md`.
 
 | ID | Test | Environment | Result |
 |---|---|---|---|
-| M-01 | Read every page in all three languages, check facts are correct | Deployed site, desktop | see `08_launch.md` |
-| M-02 | Switch language on each page; never lose the page | Deployed site, phone | see `08_launch.md` |
-| M-03 | Kazakh letters ә ғ қ ң ө ұ ү һ і display correctly | Deployed site, phone + desktop | see `08_launch.md` |
-| M-04 | Mobile layout and menu on a real phone | Phone browser | see `08_launch.md` |
-| M-05 | Keyboard only: Tab through Home page | Desktop browser | see `08_launch.md` |
-| M-06 | Open a wrong URL → custom 404 | Deployed site | see `08_launch.md` |
-| M-07 | `http://` redirects to `https://`, padlock shown | Deployed site | see `08_launch.md` |
-| U-01 | User test with another person: tasks "find where Nurila studied", "switch to Kazakh on the Portfolio page", "find how to contact her" | Deployed site, tester's phone | see `08_launch.md` |
+| M-01 | Read every page in all three languages, check facts are correct | Deployed site, desktop | Pass |
+| M-02 | Switch language on each page; never lose the page | Deployed site, phone | Pass |
+| M-03 | Kazakh letters ә ғ қ ң ө ұ ү һ і display correctly | Deployed site, phone + desktop | Pass |
+| M-04 | Mobile layout and menu on a real phone | Phone browser | Pass |
+| M-05 | Keyboard only: Tab through Home page | Desktop browser | Pass |
+| M-06 | Open a wrong URL → custom 404 | Deployed site | Pass |
+| M-07 | `http://` redirects to `https://`, padlock shown | Deployed site | Pass |
+| U-01 | User test with another person (result in `08_launch.md`; found D-07): tasks "find where Nurila studied", "switch to Kazakh on the Portfolio page", "find how to contact her" | Deployed site, tester's phone | see `08_launch.md` |
 
 ## 5. Security and dependability review
 
