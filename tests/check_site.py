@@ -203,12 +203,17 @@ def contrast(c1: str, c2: str) -> float:
 
 def contrast_checks() -> None:
     css = (DIST / "assets" / "style.css").read_text(encoding="utf-8")
-    var = dict(re.findall(r"--([\w-]+):\s*(#[0-9a-fA-F]{6})", css))
+    root = css[css.index(":root {"):css.index("}", css.index(":root {"))]
+    light = css[css.index(':root[data-theme="light"]'):css.index("}", css.index(':root[data-theme="light"]'))]
+    var = dict(re.findall(r"--([\w-]+):\s*(#[0-9a-fA-F]{6})", root))
+    lvar = dict(re.findall(r"--([\w-]+):\s*(#[0-9a-fA-F]{6})", light))
     pairs = [("ink", "paper"), ("ink-soft", "paper"), ("accent", "paper"), ("ink-soft", "card"),
              ("accent", "card"), ("ink-soft", "paper-2"), ("accent", "paper-2")]
     low = [f"{a}/{b}={contrast(var[a], var[b]):.2f}" for a, b in pairs if contrast(var[a], var[b]) < 4.5]
-    check("T-15", "Text colour pairs meet WCAG AA contrast 4.5:1", not low,
-          ", ".join(f"{a}/{b}={contrast(var[a], var[b]):.1f}" for a, b in pairs) if not low else str(low))
+    low += [f"light {a}/{b}={contrast(lvar[a], lvar[b]):.2f}" for a, b in pairs if contrast(lvar[a], lvar[b]) < 4.5]
+    check("T-15", "Text colour pairs meet WCAG AA contrast 4.5:1 (dark and light theme)", not low,
+          ("dark: " + ", ".join(f"{a}/{b}={contrast(var[a], var[b]):.1f}" for a, b in pairs)
+           + " | light: " + ", ".join(f"{a}/{b}={contrast(lvar[a], lvar[b]):.1f}" for a, b in pairs)) if not low else str(low))
 
 
 def browser_checks(base: str | None = None) -> None:
@@ -291,6 +296,16 @@ def browser_checks(base: str | None = None) -> None:
         n.goto(f"{base}/en/plans.html")
         check("T-24", "Graceful failure: without JavaScript nav is visible and content readable",
               n.locator("#site-nav").is_visible() and n.locator("h1").is_visible())
+
+        tp = ctx.new_page()
+        tp.goto(f"{base}/ru/education.html")
+        before = tp.evaluate("document.documentElement.getAttribute('data-theme')")
+        tp.click(".theme-toggle")
+        tp.goto(f"{base}/kk/plans.html")
+        after = tp.evaluate("document.documentElement.getAttribute('data-theme')")
+        pressed = tp.get_attribute(".theme-toggle", "aria-pressed")
+        check("T-27", "Theme switch: dark by default, light is applied and remembered on other pages",
+              before is None and after == "light" and pressed == "true", f"before={before} after={after} pressed={pressed}")
 
         tall = []
         for w in (1366, 1200):

@@ -15,7 +15,8 @@
 | AC-09 404 page in three languages | FR-11 | T-20, M-06 | Pass |
 | AC-10 Activities and plans in current language | FR-05, FR-06 | T-01, T-10, M-01 | Pass |
 | — UTF-8 and Kazakh letters | NFR-08 | T-02, T-11, M-03 | Pass |
-| — Contrast ≥ 4.5:1 | NFR-03 | T-15 | Pass |
+| — Contrast ≥ 4.5:1 (dark and light theme) | NFR-03 | T-15 | Pass |
+| — Theme switch | FR-12 | T-27 | Pass |
 | — Page weight < 200 KB | NFR-06 | T-12 | Pass |
 | — HTTPS, headers, no secrets | NFR-05 | T-13, T-14, M-07 | Pass |
 | — Content separated, build validates | NFR-07 | `build.py validate()` | Pass |
@@ -23,7 +24,7 @@
 T-xx = automated (`tests/check_site.py`), M-xx = manual. The results of M-01…M-07 on the deployed site
 and the user test are recorded in section 4 and in `08_launch.md`.
 
-## 2. Automated tests (26 checks)
+## 2. Automated tests (27 checks)
 
 Run: `python3 build.py && python3 tests/check_site.py --browser`. Tools: Python, Playwright with Google Chrome
 (desktop 1366×900, mobile 375×812 touch, 320×640, JavaScript disabled).
@@ -55,6 +56,7 @@ Run: `python3 build.py && python3 tests/check_site.py --browser`. Tools: Python,
 | T-23 | Responsive | No horizontal scroll at 320 px on all 18 pages (extended after D-05) |
 | T-24 | Dependability | Without JavaScript the navigation and content stay usable |
 | T-25 | Quality | No JavaScript console errors on 18 pages |
+| T-27 | Theme | Dark by default; theme button switches to light and the choice is kept on other pages; light palette also passes T-15 (FR-12) |
 | T-26 | Responsive | Desktop header stays on one line in all languages at 1200 and 1366 px (added after D-04) |
 
 **Run history:** run 1 — 23/25 (`docs/evidence/test-run-1.txt`); run 2 after fixes — 25/25

@@ -4,6 +4,13 @@
    set and the page stays in its fully visible no-JS layout (review finding R-02). */
 document.documentElement.className = document.documentElement.className.replace("no-js", "js");
 
+// Theme: dark by default; the visitor's choice is remembered. Applied before first paint.
+(function () {
+  var theme = null;
+  try { theme = localStorage.getItem("theme"); } catch (e) { /* storage blocked */ }
+  if (theme === "light") document.documentElement.setAttribute("data-theme", "light");
+})();
+
 document.addEventListener("DOMContentLoaded", function () {
   "use strict";
 
@@ -16,6 +23,26 @@ document.addEventListener("DOMContentLoaded", function () {
   Array.prototype.forEach.call(document.querySelectorAll("a[data-lang]"), function (link) {
     link.addEventListener("click", function () { saveLang(link.getAttribute("data-lang")); });
   });
+
+  // Theme switch button.
+  var themeBtn = document.querySelector(".theme-toggle");
+  if (themeBtn) {
+    var syncTheme = function () {
+      var light = document.documentElement.getAttribute("data-theme") === "light";
+      themeBtn.setAttribute("aria-pressed", String(light));
+      var label = themeBtn.getAttribute(light ? "data-label-dark" : "data-label-light");
+      themeBtn.setAttribute("aria-label", label);
+      themeBtn.setAttribute("title", label);
+    };
+    syncTheme();
+    themeBtn.addEventListener("click", function () {
+      var light = document.documentElement.getAttribute("data-theme") !== "light";
+      if (light) document.documentElement.setAttribute("data-theme", "light");
+      else document.documentElement.removeAttribute("data-theme");
+      try { localStorage.setItem("theme", light ? "light" : "dark"); } catch (e) { /* ignore */ }
+      syncTheme();
+    });
+  }
 
   // 2. Mobile menu (AC-05).
   var toggle = document.querySelector(".menu-toggle");

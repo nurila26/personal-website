@@ -197,6 +197,10 @@ def render_page(lang: str, page: str, data: dict[str, dict]) -> str:
       <svg class="brand__mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">{LOGO_MARK}</svg>
       <span class="brand__name">{esc(doc["site_name"])}</span>
     </a>
+    <button class="theme-toggle" type="button" aria-pressed="false" aria-label="{esc(ui["theme_to_light"])}"
+      data-label-light="{esc(ui["theme_to_light"])}" data-label-dark="{esc(ui["theme_to_dark"])}" title="{esc(ui["theme_to_light"])}">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="i-moon" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/><g class="i-sun"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg>
+    </button>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
       <span class="menu-toggle__bars" aria-hidden="true"></span>
       <span class="menu-toggle__label">{esc(ui["menu"])}</span>

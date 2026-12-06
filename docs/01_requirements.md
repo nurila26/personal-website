@@ -66,6 +66,7 @@ static build script, documentation.
 | FR-09 | The root URL sends the visitor to the last chosen language, otherwise to the browser language, otherwise to Kazakh. | Should |
 | FR-10 | Every page has the same main navigation, and the current page is marked (`aria-current="page"`). | Must |
 | FR-11 | A non-existent URL shows a custom 404 page in three languages with links back to the home pages. | Should |
+| FR-12 | The site uses a dark theme by default; a button in the header switches to a light theme, and the choice is remembered on all pages. (Added at the owner's request after checkpoint #03.) | Should |
 
 ## 7. Non-functional requirements
 

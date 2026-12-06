@@ -12,7 +12,9 @@
     "tags": "Skills and topics",
     "footer": "Built as TSIS #01 for Software Engineering, KBTU.",
     "privacy_link": "Privacy",
-    "cta": "View portfolio"
+    "cta": "View portfolio",
+    "theme_to_light": "Switch to light theme",
+    "theme_to_dark": "Switch to dark theme"
   },
   "hero": {
     "label": "Introduction",
@@ -386,7 +388,7 @@
             {
               "meta": "2026",
               "title": "Personal website",
-              "text": "A trilingual website delivered as a full engineering project: requirements and user stories, UML design, AI-assisted implementation, 26 automated tests, an independent code review and deployment on InfinityFree.",
+              "text": "A trilingual website delivered as a full engineering project: requirements and user stories, UML design, AI-assisted implementation, 27 automated tests, an independent code review and deployment on InfinityFree.",
               "tags": [
                 "Requirements",
                 "UML",
