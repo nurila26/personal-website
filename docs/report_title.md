@@ -12,7 +12,7 @@
 
 **Repository:** https://github.com/nurila26/personal-website
 
-**Final commit / release:** f0db5ff, tag `v1.0`
+**Final commit / release:** tag `v1.0` (commit id in 04_Demo.txt)
 
 
 **Vibe-coding platform / AI tool:** Claude (Anthropic), model Claude Opus 5.5, via claude.ai; banner image: Google Gemini (text-only prompt)
