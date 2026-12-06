@@ -29,9 +29,10 @@ SAFE_HREF = re.compile(r"^(https://|mailto:)|^[\w-]+\.html(#[\w-]+)?$")
 SAFE_ID = re.compile(r"^[a-z][\w-]*$")
 
 
-LOGO_MARK = (  # logo: initials on a sky-blue tile with a small cloud
-    '<rect width="64" height="64" rx="12" fill="#3f7fb8"/>'
-    '<path d="M14 44a8 8 0 0 1 3-15 11 11 0 0 1 21-3 9 9 0 0 1 12 9 7 7 0 0 1-2 14H20a7 7 0 0 1-6-5z" fill="#fff"/>'
+LOGO_MARK = (  # logo: thin monogram "N" on a navy tile with a sky-blue dot
+    '<rect x="1" y="1" width="62" height="62" rx="12" fill="#142030" stroke="#5b7a99" stroke-width="2"/>'
+    '<path d="M20 46V18l24 28V18" fill="none" stroke="#ece6da" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>'
+    '<circle cx="49" cy="45" r="3" fill="#9cc3e6"/>'
 )
 
 # Original illustration generated for this site (decorative): soft clouds in a blue sky, made with an
@@ -204,7 +205,7 @@ def render_page(lang: str, page: str, data: dict[str, dict]) -> str:
 <meta property="og:description" content="{esc(p["description"])}">
 <meta property="og:locale" content="{esc(doc["og_locale"])}">
 <meta property="og:url" content="{SITE_URL}/{lang}/{fname}">
-<meta name="theme-color" content="#22598f">
+<meta name="theme-color" content="#0d1520">
 <link rel="canonical" href="{SITE_URL}/{lang}/{fname}">
 {alternates}
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
@@ -265,7 +266,6 @@ def render_hero(doc: dict, h1: str, lead: str) -> str:
     )
     return f"""<section class="hero" aria-label="{esc(h["label"])}">
       <div class="hero__scene">
-        {HERO_SKY}
         <div class="hero__content">
           <p class="hero__kicker">{esc(h["kicker"])}</p>
           <h1>{name}</h1>
