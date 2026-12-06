@@ -122,16 +122,36 @@
   }
 
   // ---- Drops and rings ----
-  var rings = [];
+  var rings = [], drops = [];
   function drop(x, y, big) {
-    rings.push({ x: x, y: y, r: 2, max: big ? 140 : rand(50, 110), life: 1, speed: big ? 1.6 : rand(0.7, 1.1) });
+    rings.push({ x: x, y: y, r: 2, max: big ? 140 : rand(50, 110), life: 1, speed: big ? 1.6 : rand(0.7, 1.1), strong: false });
   }
-  var nextDrop = 0;
+  // A splash: several waves one after another, plus droplets thrown outwards.
+  function splash(x, y) {
+    for (var k = 0; k < 5; k++) {
+      rings.push({ x: x, y: y, r: 2 - k * 22, max: rand(220, 320) - k * 20, life: 1, speed: 2.4 - k * 0.2, strong: true });
+    }
+    for (var d = 0; d < 16; d++) {
+      var a = rand(0, Math.PI * 2), v = rand(1.5, 4.5);
+      drops.push({ x: x, y: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - rand(1, 3), life: 1, size: rand(1.5, 3.5) });
+    }
+  }
+  var nextDrop = 0, lastTrail = { x: -999, y: -999, t: 0 };
 
   document.addEventListener("pointerdown", function (e) {
-    drop(e.clientX, e.clientY, true);
+    splash(e.clientX, e.clientY);
     var now = performance.now();
     fish.forEach(function (f) { f.target = { x: e.clientX, y: e.clientY }; f.until = now + rand(2500, 4000); });
+  }, { passive: true });
+
+  // Moving the mouse or sliding a finger leaves a trail of small ripples.
+  document.addEventListener("pointermove", function (e) {
+    var now = performance.now();
+    var dx = e.clientX - lastTrail.x, dy = e.clientY - lastTrail.y;
+    if (now - lastTrail.t > 70 && dx * dx + dy * dy > 900) {
+      rings.push({ x: e.clientX, y: e.clientY, r: 1, max: rand(40, 70), life: 1, speed: 1.1, strong: false });
+      lastTrail = { x: e.clientX, y: e.clientY, t: now };
+    }
   }, { passive: true });
 
   function drawRings() {
@@ -139,13 +159,15 @@
     for (var i = rings.length - 1; i >= 0; i--) {
       var g = rings[i];
       g.r += g.speed;
-      g.life = 1 - g.r / g.max;
+      g.life = g.r <= 0 ? 1 : 1 - g.r / g.max;
       if (g.life <= 0) { rings.splice(i, 1); continue; }
+      if (g.r <= 0) continue;
+      var base = g.strong ? 0.6 : 0.35;
       for (var k = 0; k < 3; k++) {
         var rr = g.r - k * 9;
         if (rr <= 0) continue;
-        ctx.strokeStyle = (isLight ? "rgba(31,93,150," : "rgba(156,195,230,") + (g.life * (0.35 - k * 0.1)).toFixed(3) + ")";
-        ctx.lineWidth = 1.2 - k * 0.3;
+        ctx.strokeStyle = (isLight ? "rgba(31,93,150," : "rgba(156,195,230,") + (g.life * (base - k * 0.1)).toFixed(3) + ")";
+        ctx.lineWidth = (g.strong ? 2 : 1.2) - k * 0.3;
         ctx.beginPath();
         ctx.ellipse(g.x, g.y, rr, rr * 0.92, 0, 0, Math.PI * 2);
         ctx.stroke();
@@ -164,6 +186,14 @@
     ctx.clearRect(0, 0, W, H);
     if (now > nextDrop) { drop(rand(0, W), rand(0, H), false); nextDrop = now + rand(700, 1600); }
     drawRings();
+    var col = light() ? "rgba(31,93,150," : "rgba(200,225,245,";
+    for (var d = drops.length - 1; d >= 0; d--) {
+      var p = drops[d];
+      p.x += p.vx; p.y += p.vy; p.vy += 0.12; p.life -= 0.025;
+      if (p.life <= 0) { if (Math.random() < 0.4) drop(p.x, p.y, false); drops.splice(d, 1); continue; }
+      ctx.fillStyle = col + (p.life * 0.8).toFixed(3) + ")";
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.size * p.life + 0.5, 0, Math.PI * 2); ctx.fill();
+    }
     for (var i = 0; i < fish.length; i++) { steer(fish[i], null, now); drawFish(fish[i]); }
     requestAnimationFrame(frame);
   }
