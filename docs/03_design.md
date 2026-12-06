@@ -28,7 +28,7 @@ Desktop (≥ 761 px):
 |                                                         ( ҚАЗ | РУС | ENG )|
 +--------------------------------------------------------------------------+
 |  ( Future analyst · Information Systems )        +--------------------+  |
-|  +--------+ +--------+ +--------+                 |  sakura + sun      |  |
+|  +--------+ +--------+ +--------+                 |  mountain + sun    |  |
 |  | KBTU   | |3rd year| |   3    |                 |  illustration(SVG) |  |
 |  +--------+ +--------+ +--------+                 +--------------------+  |
 |  H1  Hi, I'm Nurila Ongarova                                             |
@@ -118,36 +118,39 @@ files; the only client-side storage is one `localStorage` key (`lang`) with no p
 
 ## 6. Visual design
 
-The visual identity went through four versions, each after the owner's review:
+The visual identity went through five versions, each after the owner's review:
 
 | Version | Style | Owner's feedback |
 |---|---|---|
 | 1 | Light "paper": beige, navy, green, bar-chart illustration | Too strict, not personal |
-| 2 | Light "lotus & sea": soft pink, green and blue, lotus on water | Not interesting enough |
-| 3 | Dark "dusk over the lake": night sky, mountains, sunset pink | Shared moodboard; still not her style |
-| 4 (final) | **"Sakura editorial"**: blush pink, deep rose, cherry blossoms, rising sun, oversized uppercase headlines, pill buttons | Based on the owner's second moodboard of Japanese-style web designs |
+| 2 | Light "lotus & sea": soft pink, green and blue | Not interesting enough |
+| 3 | Dark "dusk over the lake": night sky, sunset pink | Shared a first moodboard; not her style yet |
+| 4 | "Sakura editorial": blush pink, cherry blossoms | Shared a second moodboard; result too sweet |
+| 5 (final) | **"Night mountain"**: serious Japanese-inspired editorial style in dark blue and grey | Based on the owner's third moodboard (dark Japanese web designs) |
 
 The moodboards were used only as inspiration; **no image from them is used**. All graphics are original SVG
-generated in code (cherry-blossom branch, sun, logo, falling petals).
+generated in code (night sky, snow-capped mountain, forest hills, red sun, logo).
 
-| Token | Colour | Use | Contrast on background (#fdf3f5) |
+| Token | Colour | Use | Contrast on background (#0d1520) |
 |---|---|---|---|
-| `--ink` | #2e1620 deep plum | headings, body text | 15.4 : 1 |
-| `--ink-soft` | #6b4652 muted plum | secondary text | 7.4 : 1 |
-| `--accent` | #a3304f sakura rose | links, buttons, active language | 6.2 : 1 |
-| `--sun`, `--blossom`, `--rose` | #e9707f, #f4b6c4, #c9667f | sun, petals, decorations only | not used for body text |
+| `--ink` | #ece6da washi cream | headings, body text | 14.8 : 1 |
+| `--ink-soft` | #a7b3c2 slate grey | secondary text | 8.6 : 1 |
+| `--accent` | #9cc3e6 sky blue | links, labels | 9.9 : 1 |
+| `--steel` | #5b7a99 | section numbers, lines | decorative |
+| `--sun` | #d0473b red | the only warm accent: sun, current-page dot, timeline dots | decorative |
 
-Layout elements: hero card with gradient and the blossom illustration, pill call-to-action "View portfolio →",
-fact chips, a rose motto band, uppercase section headings with a flower marker and thin rule, white cards with
-pill links, sun-coloured timeline dots, dark plum footer with a wave. Animations (swaying branch, falling petals,
-reveal on scroll) are disabled with `prefers-reduced-motion`. Values computed by test T-15.
+Layout elements: full-width hero scene in which the owner's name is set in huge uppercase letters and a
+snow-capped mountain rises in front of them; outlined pill call-to-action; vertical side label; numbered facts;
+motto band between hairlines; numbered section headings (01, 02 …) with monospace labels; dark cards with thin
+borders; monospace footer. Animations (drifting clouds, reveal on scroll) are disabled with
+`prefers-reduced-motion`. Values computed by test T-15.
 
 ## 7. Reuse and licences
 
 | Component | Source | Licence |
 |---|---|---|
 | All HTML/CSS/JS, `build.py` | Written for this project with AI assistance, reviewed by the owner | MIT (see `LICENSE`) |
-| Sakura logo, favicon, cherry-blossom branch with rising sun, falling petals, footer wave | Original SVG/CSS generated in code for this project | MIT |
+| Logo and favicon (red sun over a mountain), night sky, snow-capped mountain and forest hills | Original SVG generated in code for this project | MIT |
 | Fonts | Operating-system fonts (Segoe UI, Roboto, Georgia…) — not distributed | Licensed with the OS |
 | Python standard library (`json`, `html`, `pathlib`) | python.org | PSF License |
 | No photographs, icon packs or third-party libraries are used. | | |

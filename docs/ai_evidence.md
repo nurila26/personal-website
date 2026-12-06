@@ -294,13 +294,32 @@ actually studied. The dark design matches my moodboard much better.
 > examples of Japanese-style web design: pink palette, cherry blossoms, a red sun, huge bold headlines,
 > "Learn more →" pill buttons)
 
-**Response:** a new "sakura editorial" theme in the same style, with an original cherry-blossom branch and sun
+**Response:** a "sakura editorial" theme in the same style, with an original cherry-blossom branch and sun
 drawn in SVG by code (no picture from the screenshot used), a sakura logo, uppercase display headlines, a pill
 button "View portfolio →" in three languages and falling petals. The automated tests found a new defect D-05
 (horizontal scroll at 320 px), which was fixed; T-23 was extended to all pages. Tests: 26/26.
 
 **My evaluation:** This is the style I wanted. I learned that every visual change has to be tested again:
 the new big headlines broke the layout on small phones, and only the automated test noticed it.
+
+---
+
+## Exchange 11 — More serious, darker, Japanese style (13:20)
+
+**Prompt (exact):**
+
+> мне не нравится что это всям притарно и сладко тоесть цвета слишком милые я хочу больше серьезности и темных цветов как синий серый и тд я хочу больше японсого вайба и синими и темными цветами
+>
+> *I don't like that it is all sugary and sweet — the colours are too cute. I want more seriousness and dark
+> colours like blue, grey, etc. I want more of a Japanese vibe with blue and dark colours.* (with screenshots of
+> dark Japanese-style web designs: a huge "JAPAN" title behind a mountain, a blue sky with clouds)
+
+**Response:** a final "night mountain" theme: my name in huge uppercase letters with an original snow-capped
+mountain rising in front of them, dark indigo and slate colours, washi-cream text, one red sun as the only warm
+accent, an outlined button, numbered sections and monospace labels. All graphics drawn in SVG by code; nothing
+copied from the screenshots. Tests: 26/26.
+
+**My evaluation:** Finally the style I imagined — calm, serious and modern. I checked it on my phone.
 
 ---
 
@@ -315,5 +334,6 @@ the new big headlines broke the layout on small phones, and only the automated t
 | same (separate agent) | Code review | 12 findings | Wrong cookie claim, hidden content, small tap targets | 8 accepted, 3 corrected, 1 rejected | InfinityFree forum, Chrome measurements |
 | same | Apply review | Iteration 2 | Mobile layout glitch (D-03) | Fixed | Screenshots, tests 25/25 |
 | same | Dislike of design and text | Redesign "lotus & sea", professional texts | Kazakh text unnatural | Rewritten | Own reading, tests 25/25 |
-| same | Second moodboard (sakura web design) | Final "sakura editorial" theme | Overflow at 320 px (D-05) | Fixed, T-23 extended | Tests 26/26, screenshots |
+| same | Too sweet → dark Japanese style | Final "night mountain" theme | Mobile header wrapped | Fixed | Tests 26/26, screenshots |
+| same | Second moodboard (sakura web design) | "Sakura editorial" theme | Overflow at 320 px (D-05) | Fixed, T-23 extended | Tests 26/26, screenshots |
 | same | RUP photo, StudySync, moodboard | Full course list, StudySync, dark theme | Course descriptions drafted from titles; RU menu wrapped (D-04) | Checked by me; fixed + test T-26 | RUP, screenshots, tests 26/26 |
