@@ -30,7 +30,7 @@ SAFE_ID = re.compile(r"^[a-z][\w-]*$")
 
 
 LOTUS_MARK = (
-    '<rect width="64" height="64" rx="18" fill="#16324a"/><g transform="translate(32 44)">'
+    '<rect width="64" height="64" rx="18" fill="#1c2f4d"/><g transform="translate(32 44)">'
     '<path d="M0 0C-16-4-24-14-24-20C-14-20-5-12 0 0z" fill="#f6dde4"/>'
     '<path d="M0 0C16-4 24-14 24-20C14-20 5-12 0 0z" fill="#f6dde4"/>'
     '<path d="M0 0C-9-8-11-20-7-30C-2-22 1-10 0 0z" fill="#e7a9b9"/>'
@@ -39,37 +39,43 @@ LOTUS_MARK = (
     '<path d="M12 50q5-3 10 0t10 0 10 0 10 0" stroke="#7fa88c" stroke-width="2.5" fill="none" stroke-linecap="round"/>'
 )
 
-# Original illustration drawn for this site: lotus on calm water with lily pads (decorative).
-HERO_ART = """<svg viewBox="0 0 400 330" focusable="false">
+# Original illustration drawn for this site: lotus on a mountain lake at dusk (decorative).
+HERO_ART = """<svg viewBox="0 0 400 360" focusable="false">
   <defs>
-    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdf3f5"/><stop offset="1" stop-color="#e6f0f5"/></linearGradient>
-    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bcd5e2"/><stop offset="1" stop-color="#7fa7bf"/></linearGradient>
-    <linearGradient id="petalA" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#f7e3e9"/><stop offset="1" stop-color="#e9aebe"/></linearGradient>
-    <linearGradient id="petalB" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#f3d0da"/><stop offset="1" stop-color="#d98ca0"/></linearGradient>
-    <clipPath id="frame"><rect x="0" y="0" width="400" height="330" rx="160"/></clipPath>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2b4d"/><stop offset=".55" stop-color="#6b5a86"/><stop offset=".85" stop-color="#e79aaf"/><stop offset="1" stop-color="#f7c9b8"/></linearGradient>
+    <linearGradient id="lake" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b4f78"/><stop offset="1" stop-color="#0f1c30"/></linearGradient>
+    <linearGradient id="petalA" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#fbe4ea"/><stop offset="1" stop-color="#f2a7bb"/></linearGradient>
+    <linearGradient id="petalB" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#f8d2dc"/><stop offset="1" stop-color="#e2809b"/></linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd9e2" stop-opacity=".75"/><stop offset="1" stop-color="#ffd9e2" stop-opacity="0"/></radialGradient>
+    <clipPath id="frame"><path d="M0 334V170C0 76 90 0 200 0s200 76 200 170v164a26 26 0 0 1-26 26H26A26 26 0 0 1 0 334z"/></clipPath>
   </defs>
   <g clip-path="url(#frame)">
-    <rect width="400" height="330" fill="url(#sky)"/>
-    <circle cx="300" cy="78" r="34" fill="#fbe3e9"/>
-    <rect y="196" width="400" height="140" fill="url(#sea)"/>
-    <path class="wave-a" d="M-20 214q30-10 60 0t60 0 60 0 60 0 60 0 60 0 60 0 60 0" stroke="#e6f0f5" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/>
-    <path class="wave-b" d="M-20 252q25-8 50 0t50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0" stroke="#d3e3ec" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".7"/>
-    <path class="wave-a" d="M-20 292q35-10 70 0t70 0 70 0 70 0 70 0 70 0" stroke="#c9dce7" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".6"/>
-    <ellipse cx="74" cy="262" rx="46" ry="15" fill="#8fb59a"/><path d="M74 262l40 2-34 10z" fill="#7fa7bf"/>
-    <ellipse cx="320" cy="286" rx="38" ry="12" fill="#9fc2a8"/><path d="M320 286l-36-2 30 10z" fill="#7fa7bf"/>
-    <ellipse cx="272" cy="232" rx="24" ry="7" fill="#a9c9b1"/>
+    <rect width="400" height="360" fill="url(#sky)"/>
+    <g fill="#fff"><circle class="twinkle" cx="80" cy="60" r="1.6"/><circle class="twinkle" cx="130" cy="34" r="1.2"/><circle class="twinkle" cx="260" cy="46" r="1.5"/><circle class="twinkle" cx="320" cy="82" r="1.1"/><circle class="twinkle" cx="190" cy="70" r="1"/><circle class="twinkle" cx="350" cy="120" r="1.3"/><circle class="twinkle" cx="52" cy="112" r="1"/></g>
+    <path class="twinkle" d="M300 38l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#fff"/>
+    <circle cx="282" cy="168" r="26" fill="#ffd7cf" opacity=".9"/>
+    <path d="M0 200L52 140l40 34 58-76 54 62 38-30 60 66 40-30 58 44v40H0z" fill="#3a4d74"/>
+    <path d="M0 214l70-48 46 32 50-36 60 44 46-26 62 40 66-24v40H0z" fill="#25385a"/>
+    <rect y="206" width="400" height="154" fill="url(#lake)"/>
+    <path d="M262 212h40l-6 10h-28zM268 230h28l-4 8h-20zM274 248h16l-2 6h-12z" fill="#ffd7cf" opacity=".45"/>
+    <path class="wave-a" d="M-20 236q30-8 60 0t60 0 60 0 60 0 60 0 60 0 60 0 60 0" stroke="#8fa9d6" stroke-width="2" fill="none" stroke-linecap="round" opacity=".45"/>
+    <path class="wave-b" d="M-20 280q25-7 50 0t50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0" stroke="#8fa9d6" stroke-width="2" fill="none" stroke-linecap="round" opacity=".35"/>
+    <path class="wave-a" d="M-20 324q35-8 70 0t70 0 70 0 70 0 70 0 70 0" stroke="#8fa9d6" stroke-width="2" fill="none" stroke-linecap="round" opacity=".25"/>
+    <ellipse cx="70" cy="296" rx="48" ry="14" fill="#2f5a4a"/><path d="M70 296l42 2-34 10z" fill="#132238"/>
+    <ellipse cx="334" cy="318" rx="40" ry="12" fill="#376653"/><path d="M334 318l-38-2 32 10z" fill="#132238"/>
+    <ellipse cx="200" cy="230" rx="120" ry="70" fill="url(#glow)"/>
     <g class="lotus-float">
-      <ellipse cx="200" cy="232" rx="78" ry="16" fill="#7fa88c"/>
-      <ellipse cx="200" cy="229" rx="70" ry="12" fill="#97bca2"/>
-      <g transform="translate(200 226)">
+      <ellipse cx="200" cy="270" rx="80" ry="16" fill="#2f5a4a"/>
+      <ellipse cx="200" cy="267" rx="72" ry="12" fill="#4a7d63"/>
+      <g transform="translate(200 264)">
         <path d="M0 0C-50-4-86-30-92-54C-58-52-22-30 0 0z" fill="url(#petalA)"/>
         <path d="M0 0C50-4 86-30 92-54C58-52 22-30 0 0z" fill="url(#petalA)"/>
         <path d="M0 0C-36-14-54-52-48-86C-26-66-6-36 0 0z" fill="url(#petalA)"/>
         <path d="M0 0C36-14 54-52 48-86C26-66 6-36 0 0z" fill="url(#petalA)"/>
         <path d="M0 0C-24-22-30-64-18-104C-4-76 4-40 0 0z" fill="url(#petalB)"/>
         <path d="M0 0C24-22 30-64 18-104C4-76-4-40 0 0z" fill="url(#petalB)"/>
-        <path d="M0 0C-14-30-14-80 0-118C14-80 14-30 0 0z" fill="#d98ca0"/>
-        <path d="M0-6C-4-34-4-70 0-100C4-70 4-34 0-6z" fill="#e7a9b9" opacity=".7"/>
+        <path d="M0 0C-14-30-14-80 0-118C14-80 14-30 0 0z" fill="#e2809b"/>
+        <path d="M0-6C-4-34-4-70 0-100C4-70 4-34 0-6z" fill="#fbe4ea" opacity=".55"/>
       </g>
     </g>
   </g>
@@ -200,7 +206,7 @@ def render_page(lang: str, page: str, data: dict[str, dict]) -> str:
 
     lead = f'<p class="lead">{esc(p["lead"])}</p>' if p.get("lead") else ""
     if page == "index":
-        head = render_hero(doc, p["h1"], lead)
+        head = render_hero(doc, p["h1"], lead) + f'<aside class="motto reveal" aria-label="{esc(doc["hero"]["motto_label"])}"><p>{esc(doc["hero"]["motto"])}</p></aside>'
     else:
         head = f'<header class="page-head"><h1>{esc(p["h1"])}</h1>{lead}</header>'
 
@@ -217,7 +223,7 @@ def render_page(lang: str, page: str, data: dict[str, dict]) -> str:
 <meta property="og:description" content="{esc(p["description"])}">
 <meta property="og:locale" content="{esc(doc["og_locale"])}">
 <meta property="og:url" content="{SITE_URL}/{lang}/{fname}">
-<meta name="theme-color" content="#16324a">
+<meta name="theme-color" content="#0d1726">
 <link rel="canonical" href="{SITE_URL}/{lang}/{fname}">
 {alternates}
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">

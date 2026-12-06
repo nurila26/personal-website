@@ -287,6 +287,15 @@ def browser_checks(base: str | None = None) -> None:
         check("T-24", "Graceful failure: without JavaScript nav is visible and content readable",
               n.locator("#site-nav").is_visible() and n.locator("h1").is_visible())
 
+        tall = []
+        for w in (1366, 1200):
+            hp = b.new_context(viewport={"width": w, "height": 800}).new_page()
+            for l in LANGS:
+                hp.goto(f"{base}/{l}/index.html")
+                if hp.eval_on_selector(".site-header", "e => e.offsetHeight") > 80:
+                    tall.append(f"{l}@{w}")
+        check("T-26", "Desktop header fits on one line in every language (1200, 1366 px)", not tall, str(tall))
+
         errors: list[str] = []
         c = ctx.new_page()
         c.on("console", lambda msg: errors.append(msg.text) if msg.type == "error" else None)

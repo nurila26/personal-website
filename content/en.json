@@ -29,7 +29,9 @@
         "value": "3",
         "label": "Languages: ҚАЗ · РУС · ENG"
       }
-    ]
+    ],
+    "motto": "Calm mind. Clear requirements. Steady growth.",
+    "motto_label": "Motto"
   },
   "error404": {
     "title": "English",
