@@ -28,7 +28,14 @@ Options -Indexes
 # HSTS intentionally not enabled: free subdomains use InfinityFree's system-wide certificate,
 # which the owner cannot control; a certificate problem would lock visitors out for max-age (review finding R-03, decision recorded in T7).
 
-# Cache static assets for one week
+# Cache static assets for one week (asset URLs carry ?v=<hash>, so a new release is fetched at once)
+# HTML is always revalidated so visitors get the newest page and asset versions
+<FilesMatch "\.html$">
+  <IfModule mod_headers.c>
+    Header set Cache-Control "no-cache"
+  </IfModule>
+</FilesMatch>
+
 <IfModule mod_expires.c>
   ExpiresActive On
   ExpiresByType text/css "access plus 7 days"

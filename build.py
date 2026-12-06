@@ -40,6 +40,12 @@ LOGO_MARK = (  # logo: thin monogram "N" on a navy tile with a sky-blue dot
 HERO_IMAGE = '<img class="hero__photo" src="../assets/hero-koi.jpg" alt="" width="1376" height="768" decoding="async">'
 
 
+def asset_version(name: str) -> str:
+    """Short content hash used as ?v= so browsers never use an outdated cached file (defect D-06)."""
+    import hashlib
+    return hashlib.sha256((SRC / "assets" / name).read_bytes()).hexdigest()[:10]
+
+
 def esc(text: str) -> str:
     return html.escape(str(text), quote=True)
 
@@ -186,8 +192,8 @@ def render_page(lang: str, page: str, data: dict[str, dict]) -> str:
 <link rel="canonical" href="{SITE_URL}/{lang}/{fname}">
 {alternates}
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/style.css">
-<script src="../assets/main.js"></script>
+<link rel="stylesheet" href="../assets/style.css?v={asset_version("style.css")}">
+<script src="../assets/main.js?v={asset_version("main.js")}"></script>
 </head>
 <body data-page="{page}">
 <a class="skip-link" href="#main">{esc(ui["skip"])}</a>
@@ -278,7 +284,7 @@ def render_404(data: dict[str, dict]) -> str:
 <title>404 · Nurila Ongarova</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/style.css?v={asset_version("style.css")}">
 </head>
 <body>
 <main id="main" class="wrap err">
@@ -304,8 +310,8 @@ def render_root(data: dict[str, dict]) -> str:
 <title>Nurila Ongarova</title>
 <meta name="description" content="Personal website of Nurila Ongarova, Information Systems student at KBTU.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/style.css">
-<script src="assets/root.js"></script>
+<link rel="stylesheet" href="assets/style.css?v={asset_version("style.css")}">
+<script src="assets/root.js?v={asset_version("root.js")}"></script>
 </head>
 <body>
 <main id="main" class="wrap err">
