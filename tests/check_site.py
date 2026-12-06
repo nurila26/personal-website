@@ -170,10 +170,16 @@ def static_checks() -> None:
     check("T-11", "Kazakh-specific letters present in Kazakh pages (UTF-8 intact)", len(present) >= 7,
           f"found {''.join(sorted(present))}")
 
-    assets = sum(f.stat().st_size for f in (DIST / "assets").iterdir())
-    heaviest = max(f.stat().st_size for f in files.values())
-    total = assets + heaviest
-    check("T-12", "Page weight (largest HTML + all assets) < 200 KB", total < 200_000, f"{total/1024:.1f} KB")
+    # Real page weight: the HTML plus every local file it references (CSS, JS, images, photos).
+    weights = {}
+    for (l, pg), f in files.items():
+        html_text = f.read_text(encoding="utf-8")
+        refs = set(re.findall(r'(?:src|href)="(\.\./assets/[^"?#]+)', html_text))
+        total = f.stat().st_size + sum((f.parent / r).resolve().stat().st_size for r in refs)
+        weights[f"{l}/{pg}"] = total
+    heaviest = max(weights, key=weights.get)
+    check("T-12", "Page weight (HTML + all files it loads) < 600 KB on every page", weights[heaviest] < 600_000,
+          f"heaviest {heaviest} = {weights[heaviest] / 1024:.0f} KB")
 
     ht = (DIST / ".htaccess").read_text(encoding="utf-8")
     check("T-13", ".htaccess forces HTTPS, UTF-8 and custom 404",

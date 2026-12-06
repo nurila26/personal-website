@@ -109,8 +109,59 @@
       "lead": "Academic background.",
       "sections": [
         {
-          "heading": "Timeline",
+          "heading": "My path",
+          "intro": "From the last year of school to the third year at KBTU.",
           "layout": "timeline",
+          "items": [
+            {
+              "meta": "2023–2024 · Grade 11",
+              "title": "Secondary School No. 99, Baikonur",
+              "text": "Last year of school. My interest in mathematics led me to choose Information Systems.",
+              "photo": {
+                "src": "edu-1.jpg",
+                "alt": "Nurila in a field at sunset",
+                "w": 640,
+                "h": 800
+              }
+            },
+            {
+              "meta": "2024–2025 · 1st year",
+              "title": "KBTU, Information Systems",
+              "text": "Programming Principles in C++ and Python, calculus, linear algebra and discrete structures.",
+              "photo": {
+                "src": "edu-2.jpg",
+                "alt": "Nurila, a selfie in the mountains",
+                "w": 640,
+                "h": 800
+              }
+            },
+            {
+              "meta": "2025–2026 · 2nd year",
+              "title": "Core IT courses",
+              "text": "Databases, algorithms, statistics, networks, web development and the StudySync team project.",
+              "photo": {
+                "src": "edu-3.jpg",
+                "alt": "Nurila sitting at a table in a café",
+                "w": 640,
+                "h": 800
+              }
+            },
+            {
+              "meta": "Now · 3rd year",
+              "title": "Information systems and business",
+              "text": "Fundamentals of information systems, business and cybersecurity; mathematics curator at Juz40.",
+              "photo": {
+                "src": "edu-4.jpg",
+                "alt": "Nurila at a table with a cake and candles",
+                "w": 640,
+                "h": 800
+              }
+            }
+          ]
+        },
+        {
+          "heading": "Programme",
+          "layout": "list",
           "items": [
             {
               "meta": "Present · 3rd year",
@@ -120,11 +171,6 @@
                 "Information Systems",
                 "Bachelor's degree"
               ]
-            },
-            {
-              "meta": "Before KBTU",
-              "title": "Secondary School No. 99, Baikonur",
-              "text": "General secondary education with a particular interest in mathematics, which led me to choose Information Systems."
             }
           ]
         }

@@ -100,8 +100,20 @@ def page_file(page: str) -> str:
     return "index.html" if page == "index" else f"{page}.html"
 
 
+SAFE_PHOTO = re.compile(r"^[\w-]+\.(jpg|jpeg|webp|png)$")
+
+
 def render_item(item: dict, ui: dict) -> str:
-    parts = ['<li class="card reveal">']
+    photo = item.get("photo")
+    if photo:
+        if not SAFE_PHOTO.match(photo["src"]):
+            sys.exit(f"unsafe photo file name: {photo['src']}")
+        parts = ['<li class="card card--photo reveal">',
+                 f'<figure class="card__photo"><img src="../assets/photos/{esc(photo["src"])}" alt="{esc(photo["alt"])}" '
+                 f'width="{int(photo.get("w", 800))}" height="{int(photo.get("h", 1000))}" loading="lazy" decoding="async"></figure>',
+                 '<div class="card__body">']
+    else:
+        parts = ['<li class="card reveal">']
     if item.get("meta"):
         parts.append(f'<p class="card__meta">{esc(item["meta"])}</p>')
     parts.append(f'<h3 class="card__title">{esc(item["title"])}</h3>')
@@ -119,7 +131,7 @@ def render_item(item: dict, ui: dict) -> str:
             f'<a class="card__link" href="{esc(link["href"])}"{attrs}>{esc(link["label"])}{hint}'
             f'<span aria-hidden="true"> →</span></a>'
         )
-    parts.append("</li>")
+    parts.append("</div></li>" if photo else "</li>")
     return "".join(parts)
 
 

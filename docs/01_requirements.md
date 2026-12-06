@@ -77,7 +77,7 @@ static build script, documentation.
 | NFR-03 | Accessibility | WCAG 2.1 AA basics: text contrast ≥ 4.5:1, `alt` on all images, visible keyboard focus, skip link, correct `lang` attribute, `prefers-reduced-motion` respected. |
 | NFR-04 | Privacy | No phone number, home address, grades, ID numbers or documents are published; no cookies, analytics or trackers. |
 | NFR-05 | Security | Site served only over HTTPS (HTTP → HTTPS redirect); no secrets in the repository; security headers set where the host allows; no third-party scripts. |
-| NFR-06 | Performance | Each page (HTML + CSS + JS + images) weighs < 200 KB; no external fonts or frameworks. |
+| NFR-06 | Performance | Each page (HTML + every file it loads, including photos) weighs < 600 KB; photos are resized to 640×800 and lazy-loaded; no external fonts or frameworks. (Limit raised from 200 KB when the owner's photos and banner image were added.) |
 | NFR-07 | Maintainability | Content is stored separately from presentation (one JSON file per language); adding a language = adding one JSON file and re-running `build.py`; build has no external dependencies. |
 | NFR-08 | Internationalisation | All files are UTF-8, `<meta charset="utf-8">` is declared, Kazakh letters (ә ғ қ ң ө ұ ү һ і) render correctly on the deployed site. |
 

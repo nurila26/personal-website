@@ -37,14 +37,14 @@
 | Personal e-mail, phone, messengers | Private | **Omitted** |
 | Home address, city of residence | Private | **Omitted** |
 | Date of birth, IIN, passport/ID numbers | Private | **Omitted** |
-| Photos of the owner | Private | **Omitted** in this release |
+| Photos of the owner | Public (owner's decision) | Published: four photos, no location metadata, no documents or other people in frame |
 | Information about other people (students, colleagues, friends) | Private (third parties) | **Omitted** — the StudySync teammate is described only as "team of 2", without name or photo, so no third-party personal data is published |
 
 ## 3. Privacy and ethical risk assessment
 
 | Risk | Example on this site | Likelihood | Mitigation |
 |---|---|---|---|
-| **Oversharing** | Listing school + city + hobbies could help locate a person | Low–Medium | Only the city of the school (not of residence) is given; no photos, no dates of birth, no address; every detail classified above |
+| **Oversharing** | Listing school + city + hobbies + photos could help identify or locate a person | Medium | Only the city of the school (not of residence) is given; photo GPS/EXIF metadata removed; no documents, addresses or other people in photos; no dates of birth |
 | **Copyright** | Using stock photos, icon packs or copied texts | Low | Only original SVG graphics and system fonts; all texts written for this site; code licensed MIT; reuse table in T3 |
 | **False claims** | AI suggesting invented awards, projects or exaggerated skills | High (AI tends to embellish) | AI was instructed not to invent facts; "Achievements" replaced by honest "Milestones" because there are no awards yet; only real projects are listed (StudySync and this site), and the owner's own contribution in the team project is stated precisely (back-end only); subject descriptions checked by the owner |
 | **Bias in generated text** | Generic, gendered or culturally one-sided wording; weaker quality in Kazakh than in English | Medium | Owner reviewed all three languages; Kazakh text checked separately; neutral professional tone; automated check T-09 found a mixed-alphabet typo in Kazakh |

@@ -17,7 +17,7 @@
 | — UTF-8 and Kazakh letters | NFR-08 | T-02, T-11, M-03 | Pass |
 | — Contrast ≥ 4.5:1 (dark and light theme) | NFR-03 | T-15 | Pass |
 | — Theme switch | FR-12 | T-27 | Pass |
-| — Page weight < 200 KB | NFR-06 | T-12 | Pass |
+| — Page weight < 600 KB | NFR-06 | T-12 | Pass |
 | — HTTPS, headers, no secrets | NFR-05 | T-13, T-14, M-07 | Pass |
 | — Content separated, build validates | NFR-07 | `build.py validate()` | Pass |
 
@@ -42,7 +42,7 @@ Run: `python3 build.py && python3 tests/check_site.py --browser`. Tools: Python,
 | T-09 | i18n quality | No words mixing Latin and Cyrillic letters |
 | T-10 | Content | No placeholder text |
 | T-11 | Encoding | Kazakh-specific letters present |
-| T-12 | Performance | Largest page + assets < 200 KB (actual ≈ 20 KB) |
+| T-12 | Performance | Every page (HTML + all files it loads) < 600 KB; the test was corrected to follow the actual references after photos were added |
 | T-13 | Security | `.htaccess` forces HTTPS, UTF-8, 404 |
 | T-14 | Security | No secrets in repository |
 | T-15 | a11y | WCAG AA contrast of all text colour pairs |
