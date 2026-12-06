@@ -56,6 +56,6 @@ What I verified: I read all three language versions myself and corrected wording
 
 Remaining limitations: the site depends on a free host with an anti-bot check, hit limits and certificates that need renewal; security headers may not be applied on the free plan; the StudySync source code is not public, so visitors cannot check it; and the Kazakh text was checked by me, not by a professional editor.
 
-My next improvement will be to publish the StudySync back-end (with my teammate's agreement) and add my course projects to the Portfolio with short case studies written like an analyst would write them: problem, requirements, solution and result. This connects the website directly to my goal of becoming a systems or business analyst.
+My next improvement will be to publish the StudySync back-end (with my teammate's agreement) and add my course projects to the Portfolio with short case studies written like an analyst would write them: problem, requirements, solution and result.
 
-*(604 words)*
+*(589 words)*
