@@ -1,0 +1,8 @@
+Verification of review findings (Playwright + Chrome, 2026-12-06)
+Old version = commit before 6a2056d; new version = 6a2056d.
+
+R-02 old, main.js blocked: h1 opacity = 0 ; first card opacity = 0
+R-02 new, main.js blocked: h1 opacity = 1 ; first card opacity = 1
+R-04 old: language link heights at 375 px = [38, 38, 38]
+R-04 new: covered by test T-22 (all #site-nav links >= 44 px) -> PASS
+R-03 new: grep for inline <script> in dist/ -> no inline scripts
