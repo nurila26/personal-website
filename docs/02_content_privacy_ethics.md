@@ -17,7 +17,7 @@
 | C-11 | University e-mail, GitHub link | Contact | ✔ | ✔ | ✔ | Owner |
 | C-12 | Privacy statement | Contact | ✔ | ✔ | ✔ | Owner |
 | C-13 | Navigation, buttons, page titles, meta descriptions, skip link, 404 text | All | ✔ | ✔ | ✔ | Owner (UI strings in `content/*.json` → `ui`) |
-| C-14 | Lotus logo, favicon, lotus-on-lake-at-dusk illustration, star field, footer wave; moodboard used only as inspiration, none of its images used | All / Home | — | — | — | Original SVG made in code for this project (MIT) |
+| C-14 | Sakura logo, favicon, cherry-blossom branch with rising sun, falling petals, footer wave; moodboards used only as inspiration, none of their images used | All / Home | — | — | — | Original SVG made in code for this project (MIT) |
 | C-15 | Photographs | — | — | — | — | **None used.** No photos of the owner or other people are published. |
 | C-16 | Third-party icons, fonts, certificates | — | — | — | — | **None used.** System fonts only. |
 

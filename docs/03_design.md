@@ -28,7 +28,7 @@ Desktop (≥ 761 px):
 |                                                         ( ҚАЗ | РУС | ENG )|
 +--------------------------------------------------------------------------+
 |  ( Future analyst · Information Systems )        +--------------------+  |
-|  +--------+ +--------+ +--------+                 |  lotus at dusk     |  |
+|  +--------+ +--------+ +--------+                 |  sakura + sun      |  |
 |  | KBTU   | |3rd year| |   3    |                 |  illustration(SVG) |  |
 |  +--------+ +--------+ +--------+                 +--------------------+  |
 |  H1  Hi, I'm Nurila Ongarova                                             |
@@ -118,34 +118,36 @@ files; the only client-side storage is one `localStorage` key (`lang`) with no p
 
 ## 6. Visual design
 
-The visual identity went through two owner reviews:
+The visual identity went through four versions, each after the owner's review:
 
-1. **Iteration 1** — light "paper" theme (beige, navy, green). Owner: too strict.
-2. **Iteration 2** — light "lotus & sea" theme (soft pink, green, blue). Owner: still not interesting enough;
-   shared a moodboard (night skies, mountains, sunsets over the sea, bold motivational typography, sparkles) and
-   asked for a darker site.
-3. **Final** — dark **"dusk over the lake"** theme, inspired by (not copied from) the moodboard. No images from the
-   moodboard are used; all graphics are original SVG.
+| Version | Style | Owner's feedback |
+|---|---|---|
+| 1 | Light "paper": beige, navy, green, bar-chart illustration | Too strict, not personal |
+| 2 | Light "lotus & sea": soft pink, green and blue, lotus on water | Not interesting enough |
+| 3 | Dark "dusk over the lake": night sky, mountains, sunset pink | Shared moodboard; still not her style |
+| 4 (final) | **"Sakura editorial"**: blush pink, deep rose, cherry blossoms, rising sun, oversized uppercase headlines, pill buttons | Based on the owner's second moodboard of Japanese-style web designs |
 
-| Token | Colour | Use | Contrast on background (#0d1726) |
+The moodboards were used only as inspiration; **no image from them is used**. All graphics are original SVG
+generated in code (cherry-blossom branch, sun, logo, falling petals).
+
+| Token | Colour | Use | Contrast on background (#fdf3f5) |
 |---|---|---|---|
-| `--ink` | #f4eef1 | headings, body text | 15.7 : 1 |
-| `--ink-soft` | #b8c3d3 | secondary text | 10.1 : 1 |
-| `--accent` | #9fd0ff sky blue | links | 11.1 : 1 |
-| `--lotus` | #f2a7bb sunset pink | labels, sparkles, active language | decorative / large text |
-| `--leaf` | #9fd3ad leaf green | tags, details | decorative |
+| `--ink` | #2e1620 deep plum | headings, body text | 15.4 : 1 |
+| `--ink-soft` | #6b4652 muted plum | secondary text | 7.4 : 1 |
+| `--accent` | #a3304f sakura rose | links, buttons, active language | 6.2 : 1 |
+| `--sun`, `--blossom`, `--rose` | #e9707f, #f4b6c4, #c9667f | sun, petals, decorations only | not used for body text |
 
-Elements: original SVG of a lotus on a mountain lake at dusk with twinkling stars; lotus logo; bold display
-headlines with a soft gradient; italic script kicker; ✦ sparkles before section headings; a motto band
-("Calm mind. Clear requirements. Steady growth."); faint star field in the background; glowing timeline dots.
-All animations are switched off with `prefers-reduced-motion`. Values computed by test T-15.
+Layout elements: hero card with gradient and the blossom illustration, pill call-to-action "View portfolio →",
+fact chips, a rose motto band, uppercase section headings with a flower marker and thin rule, white cards with
+pill links, sun-coloured timeline dots, dark plum footer with a wave. Animations (swaying branch, falling petals,
+reveal on scroll) are disabled with `prefers-reduced-motion`. Values computed by test T-15.
 
 ## 7. Reuse and licences
 
 | Component | Source | Licence |
 |---|---|---|
 | All HTML/CSS/JS, `build.py` | Written for this project with AI assistance, reviewed by the owner | MIT (see `LICENSE`) |
-| Lotus logo, favicon, lotus-on-lake-at-dusk illustration, star field, footer wave | Original SVG/CSS drawn in code for this project | MIT |
+| Sakura logo, favicon, cherry-blossom branch with rising sun, falling petals, footer wave | Original SVG/CSS generated in code for this project | MIT |
 | Fonts | Operating-system fonts (Segoe UI, Roboto, Georgia…) — not distributed | Licensed with the OS |
 | Python standard library (`json`, `html`, `pathlib`) | python.org | PSF License |
 | No photographs, icon packs or third-party libraries are used. | | |

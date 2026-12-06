@@ -284,6 +284,26 @@ actually studied. The dark design matches my moodboard much better.
 
 ---
 
+## Exchange 10 — Final design from a second moodboard (13:10)
+
+**Prompt (exact):**
+
+> мне все еще не нрав как выглЯдит сайт сделай дизайн как на фото
+>
+> *I still don't like how the site looks; make the design like in the photo.* (with a screenshot of Pinterest
+> examples of Japanese-style web design: pink palette, cherry blossoms, a red sun, huge bold headlines,
+> "Learn more →" pill buttons)
+
+**Response:** a new "sakura editorial" theme in the same style, with an original cherry-blossom branch and sun
+drawn in SVG by code (no picture from the screenshot used), a sakura logo, uppercase display headlines, a pill
+button "View portfolio →" in three languages and falling petals. The automated tests found a new defect D-05
+(horizontal scroll at 320 px), which was fixed; T-23 was extended to all pages. Tests: 26/26.
+
+**My evaluation:** This is the style I wanted. I learned that every visual change has to be tested again:
+the new big headlines broke the layout on small phones, and only the automated test noticed it.
+
+---
+
 ## AI-use record (summary)
 
 | Tool & date | Prompt summary | Output used | Problems found | Changes made | Verification sources |
@@ -295,4 +315,5 @@ actually studied. The dark design matches my moodboard much better.
 | same (separate agent) | Code review | 12 findings | Wrong cookie claim, hidden content, small tap targets | 8 accepted, 3 corrected, 1 rejected | InfinityFree forum, Chrome measurements |
 | same | Apply review | Iteration 2 | Mobile layout glitch (D-03) | Fixed | Screenshots, tests 25/25 |
 | same | Dislike of design and text | Redesign "lotus & sea", professional texts | Kazakh text unnatural | Rewritten | Own reading, tests 25/25 |
+| same | Second moodboard (sakura web design) | Final "sakura editorial" theme | Overflow at 320 px (D-05) | Fixed, T-23 extended | Tests 26/26, screenshots |
 | same | RUP photo, StudySync, moodboard | Full course list, StudySync, dark theme | Course descriptions drafted from titles; RU menu wrapped (D-04) | Checked by me; fixed + test T-26 | RUP, screenshots, tests 26/26 |

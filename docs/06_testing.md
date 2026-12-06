@@ -52,7 +52,7 @@ Run: `python3 build.py && python3 tests/check_site.py --browser`. Tools: Python,
 | T-20 | Error handling | 404 page has three language blocks with links |
 | T-21 | Responsive | No horizontal scroll at 375 px on 18 pages |
 | T-22 | Responsive / a11y | Mobile menu toggles, `aria-expanded`, tap targets ≥ 44 px |
-| T-23 | Responsive | No horizontal scroll at 320 px |
+| T-23 | Responsive | No horizontal scroll at 320 px on all 18 pages (extended after D-05) |
 | T-24 | Dependability | Without JavaScript the navigation and content stay usable |
 | T-25 | Quality | No JavaScript console errors on 18 pages |
 | T-26 | Responsive | Desktop header stays on one line in all languages at 1200 and 1366 px (added after D-04) |
@@ -66,6 +66,7 @@ Run: `python3 build.py && python3 tests/check_site.py --browser`. Tools: Python,
 |---|---|---|---|---|---|
 | D-01 | T-09 | Kazakh card text "Өтken пәндер" mixed Latin and Cyrillic letters | Medium (visible typo, wrong for screen readers and search) | Retyped as "Өткен" | `f3b2312` |
 | D-02 | T-14 | Secret scanner reported its own regular expression as a secret (false positive) | Low (test defect) | Scanner excludes its own file | `f3b2312` |
+| D-05 | T-23 after sakura redesign | Decorative sun circle and long uppercase headings (e.g. "КОНФИДЕНЦИАЛЬНОСТИ") caused horizontal scroll at 320 px | Medium | Decoration hidden on small screens, headings may break/hyphenate, `overflow-x: clip` on `main`; T-23 extended to all 18 pages | `636e4fb` |
 | D-04 | Visual review after dark redesign | Russian navigation wrapped onto two lines at 1366 px (label "Опыт и интересы" too long) | Low | Nav label shortened to "Опыт", menu collapses below 1100 px, regression test T-26 added | dark-theme commit |
 | D-03 | Visual review of mobile screenshot | Language switcher stretched across the full width inside the open mobile menu | Low (cosmetic) | `.lang-switch { align-self: flex-start }` | `557072e` |
 

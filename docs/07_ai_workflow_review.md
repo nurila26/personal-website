@@ -15,6 +15,7 @@ in `docs/diagrams/`. Commits follow the order of the engineering process:
 | … | README, AGENTS.md, licence, T2, T4, T5 docs | Documentation |
 | `6a2056d` | apply agentic review findings (iteration 2) | Review / refactoring |
 | `f3a7ead` | redesign "lotus & sea" and professional rewrite of texts | Checkpoint #03 feedback |
+| `636e4fb` | final "sakura editorial" theme | Owner's design review |
 | tag `v1.0` | release | Launch |
 
 ## 2. AI workflow and context engineering
@@ -32,6 +33,7 @@ of the meaningful exchanges are in `03_AI_Evidence.pdf`. Summary:
 | E-6 | Agentic review | Independent agent reviews code against requirements, security, a11y, maintainability | 12 findings | 1 rejected, 3 corrected | Each finding checked in code / test |
 | E-7 | Refactoring | Apply accepted findings | Commit `6a2056d` | — | Re-run 25/25 |
 | E-9 | Content + design | RUP photo, StudySync details, moodboard → darker | Full course list, StudySync, dark theme | D-04 menu wrap → T-26 | 26/26 |
+| E-10 | Final design | Second moodboard → sakura style | Theme "sakura editorial" (`636e4fb`) | D-05 overflow at 320 px → T-23 extended | 26/26 |
 | E-8 | Owner review | Design and text not to my taste; Kazakh unnatural | Redesign "lotus & sea", professional texts (`f3a7ead`) | All 3 languages kept (requirement) | Re-run 25/25, own reading |
 
 **Context engineering.** Instead of a vague prompt ("make me a website"), the assistant always had:
