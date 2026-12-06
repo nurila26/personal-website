@@ -62,7 +62,7 @@ word). Detected by automated check T-09 and fixed in commit `f3b2312`.
 | Current page | `aria-current="page"` in main navigation |
 | Mobile menu | Real `<button>` with `aria-expanded` and `aria-controls`; closes with Esc; 44 px tap targets (T-22) |
 | Focus | 3 px visible outline on every interactive element (`:focus-visible`) |
-| Contrast | All text colour pairs ≥ 4.5:1 (T-15: 5.2 – 14.7) |
+| Contrast | All text colour pairs ≥ 4.5:1 (T-15: 5.8 – 12.5) |
 | Images | Decorative SVG chart is `aria-hidden`; no informative images without text |
 | Motion | Animations are disabled with `prefers-reduced-motion: reduce` |
 | No-JS | Without JavaScript all navigation and content remain available (T-24) |

@@ -116,17 +116,35 @@ files; the only client-side storage is one `localStorage` key (`lang`) with no p
   control over contrast and focus styles. System fonts include Kazakh Cyrillic letters.
 - *Trade-off:* more hand-written CSS than with Bootstrap/Tailwind.
 
-## 6. Reuse and licences
+## 6. Visual design
+
+After the prototype review (checkpoint #03) the visual identity was changed to **"lotus & sea"**: a calm, soft and
+serious style chosen by the owner. Lotus pink and leaf green give softness and comfort; deep sea blue gives
+seriousness and is used for all text, so readability is not affected.
+
+| Token | Colour | Use | Contrast on page background |
+|---|---|---|---|
+| `--ink` | #16324a deep sea blue | headings, body text | 12.5 : 1 |
+| `--ink-soft` | #4a5d70 muted sea | secondary text | 6.4 : 1 |
+| `--accent` | #1f6170 sea teal | links, labels | 6.6 : 1 |
+| `--lotus` | #d98ca0 lotus pink | decoration only (petals, timeline dots) | not used for text |
+| `--leaf` | #7fa88c leaf green | decoration only (lily pads, tags) | not used for text |
+
+Elements: original SVG lotus on calm water with lily pads (home page), lotus logo, petal markers before section
+headings, a soft wave above the footer, gently floating lotus and drifting waves (switched off with
+`prefers-reduced-motion`). Exact contrast values are computed by test T-15.
+
+## 7. Reuse and licences
 
 | Component | Source | Licence |
 |---|---|---|
 | All HTML/CSS/JS, `build.py` | Written for this project with AI assistance, reviewed by the owner | MIT (see `LICENSE`) |
-| Logo, favicon and hero chart | Original SVG drawn in code for this project | MIT |
+| Lotus logo, favicon, lotus-on-water illustration, petal marker, footer wave | Original SVG drawn in code for this project | MIT |
 | Fonts | Operating-system fonts (Segoe UI, Roboto, Georgia…) — not distributed | Licensed with the OS |
 | Python standard library (`json`, `html`, `pathlib`) | python.org | PSF License |
 | No photographs, icon packs or third-party libraries are used. | | |
 
-## 7. Rendered diagrams
+## 8. Rendered diagrams
 
 ![Use-case diagram (PlantUML)](diagrams/png/use-case.png)
 

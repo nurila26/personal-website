@@ -236,6 +236,30 @@ although the language buttons were too small.
 
 ---
 
+## Exchange 8 — Owner review of the prototype → redesign (12:32)
+
+**Prompt (exact):**
+
+> Мне прямо сейчас не нравится оформление сайта а также текст на нем.Хочу сайт гед инфо  на казахском языке  а также поменять данные о себе
+>
+> *Right now I don't like the design of the site or its text. I want a site where the information is in Kazakh, and I want to change the information about myself.*
+
+**Response:** the assistant asked three clarifying multiple-choice questions (style, what "in Kazakh" means —
+noting that all three languages are mandatory, and tone of the text). **My answers (exact):**
+
+> Style: «Хочу чтобы была эстетика лилии и лотоса.Такой тихий и комфортный сайт в розовых зеленых и синих оттенках.Вайб моря который достаточно серьезен и вайб цветов который мягкий и комфортный»
+> Kazakh: «Переписать казахский текст»
+> Text: «Более профессиональный»
+
+**Output:** commit `f3a7ead` — new "lotus & sea" design (original lotus illustration, soft pink/green/blue palette,
+petal markers, footer wave, floating animation), all texts rewritten in a professional tone, Kazakh rewritten from
+scratch. Tests: 25/25.
+
+**My evaluation:** The assistant did not remove Russian and English, because three languages are a requirement —
+correct. The new design matches what I described; I checked that the text colours still pass contrast (T-15).
+
+---
+
 ## AI-use record (summary)
 
 | Tool & date | Prompt summary | Output used | Problems found | Changes made | Verification sources |
@@ -246,3 +270,4 @@ although the language buttons were too small.
 | same | Write and run tests | 25 checks | False positive (D-02) | Fixed | Test output files |
 | same (separate agent) | Code review | 12 findings | Wrong cookie claim, hidden content, small tap targets | 8 accepted, 3 corrected, 1 rejected | InfinityFree forum, Chrome measurements |
 | same | Apply review | Iteration 2 | Mobile layout glitch (D-03) | Fixed | Screenshots, tests 25/25 |
+| same | Dislike of design and text | Redesign "lotus & sea", professional texts | Kazakh text unnatural | Rewritten | Own reading, tests 25/25 |

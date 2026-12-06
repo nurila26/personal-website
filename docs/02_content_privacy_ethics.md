@@ -17,7 +17,7 @@
 | C-11 | University e-mail, GitHub link | Contact | ✔ | ✔ | ✔ | Owner |
 | C-12 | Privacy statement | Contact | ✔ | ✔ | ✔ | Owner |
 | C-13 | Navigation, buttons, page titles, meta descriptions, skip link, 404 text | All | ✔ | ✔ | ✔ | Owner (UI strings in `content/*.json` → `ui`) |
-| C-14 | Logo "NO", favicon, hero bar chart | All / Home | — | — | — | Original SVG made in code for this project (MIT) |
+| C-14 | Lotus logo, favicon, lotus-on-water illustration, petal markers, footer wave | All / Home | — | — | — | Original SVG made in code for this project (MIT) |
 | C-15 | Photographs | — | — | — | — | **None used.** No photos of the owner or other people are published. |
 | C-16 | Third-party icons, fonts, certificates | — | — | — | — | **None used.** System fonts only. |
 
