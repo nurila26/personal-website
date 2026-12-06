@@ -26,6 +26,7 @@ language switcher, responsive layout, accessibility basics, custom 404 page, HTT
 static build script, documentation.
 
 **Exclusions (out of scope):**
+
 - Authentication and private areas (optional in the brief; not implemented, so no private photos are stored).
 - Server-side contact form and database (InfinityFree free plan blocks outgoing mail; avoids storing visitors' personal data).
 - Grades, transcripts, phone number, home address, personal ID numbers, documents.
@@ -82,29 +83,37 @@ static build script, documentation.
 ## 8. User stories and acceptance criteria
 
 **US-01** — As a *teacher*, I want to see Nurila's education so that I can verify the required content.
+
 - **AC-01** — *Given* I am on any page, *When* I click "Education" in the navigation, *Then* I see KBTU, the major "Information Systems", 3rd year and the previous school.
 
 **US-02** — As a *Kazakh-speaking visitor*, I want to switch the language on any page so that I can read in my language without getting lost.
+
 - **AC-02** — *Given* I am on the English Education page, *When* I click "ҚАЗ", *Then* the Kazakh Education page opens and `<html lang="kk">` is set.
 - **AC-03** — *Given* I chose Russian earlier, *When* I open the root URL again, *Then* I am taken to the Russian home page.
 
 **US-03** — As a *recruiter*, I want to see completed subjects and projects so that I can judge Nurila's skills.
+
 - **AC-04** — *Given* I open the Portfolio page, *When* the page loads, *Then* I see every completed subject with a description and the project list with working links.
 
 **US-04** — As a *mobile visitor*, I want comfortable navigation on my phone.
+
 - **AC-05** — *Given* a 375 px wide screen, *When* I tap the menu button, *Then* all navigation links are shown, each tap target is at least 44 px high, and the page has no horizontal scroll.
 
 **US-05** — As a *keyboard or screen-reader user*, I want the site to be accessible.
+
 - **AC-06** — *Given* I use only the keyboard, *When* I press Tab on a new page, *Then* a "Skip to content" link appears first and every link shows a visible focus outline.
 - **AC-07** — *Given* any page, *When* I inspect images, *Then* every informative image has a meaningful `alt` and decorative ones have `alt=""`/`aria-hidden`.
 
 **US-06** — As a *visitor who wants to get in touch*, I want a safe contact method.
+
 - **AC-08** — *Given* the Contact page, *When* I click the GitHub link, *Then* the profile github.com/nurila26 opens in a new tab, and no phone or address appears anywhere on the site.
 
 **US-07** — As a *visitor who mistyped a URL*, I want to find my way back.
+
 - **AC-09** — *Given* a non-existent URL, *When* I open it, *Then* a 404 page in three languages with links to each home page is shown.
 
 **US-08** — As a *visitor*, I want to learn about Nurila's interests and plans.
+
 - **AC-10** — *Given* I open Activities or Plans, *When* the page loads, *Then* hobbies, achievements, extracurricular activities and career plans are shown in the current language.
 
 ## 9. Prioritised backlog and iterations

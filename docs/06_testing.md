@@ -65,6 +65,7 @@ Run: `python3 build.py && python3 tests/check_site.py --browser`. Tools: Python,
 |---|---|---|---|---|---|
 | D-01 | T-09 | Kazakh card text "Өтken пәндер" mixed Latin and Cyrillic letters | Medium (visible typo, wrong for screen readers and search) | Retyped as "Өткен" | `f3b2312` |
 | D-02 | T-14 | Secret scanner reported its own regular expression as a secret (false positive) | Low (test defect) | Scanner excludes its own file | `f3b2312` |
+| D-03 | Visual review of mobile screenshot | Language switcher stretched across the full width inside the open mobile menu | Low (cosmetic) | `.lang-switch { align-self: flex-start }` | `557072e` |
 
 Further defects from the agentic review are listed in `07_ai_workflow.md`.
 

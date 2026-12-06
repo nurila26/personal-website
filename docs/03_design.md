@@ -94,6 +94,7 @@ files; the only client-side storage is one `localStorage` key (`lang`) with no p
 ## 5. Design decisions and trade-offs
 
 **DD-01 — Static pages generated from JSON instead of PHP or a JavaScript i18n library.**
+
 - *Chosen because:* every language version is a real HTML page with its own URL, title and `lang`
   attribute (good for accessibility and search engines); works with JavaScript disabled; nothing to
   attack on the server; fast on the free host; content is separated from presentation (NFR-07).
@@ -104,11 +105,13 @@ files; the only client-side storage is one `localStorage` key (`lang`) with no p
   empty without JavaScript.
 
 **DD-02 — No contact form; a professional link (GitHub) instead.**
+
 - *Chosen because:* InfinityFree's free plan blocks PHP `mail()`, and storing messages would mean
   storing visitors' personal data (NFR-04). It also removes spam and input-validation risks.
 - *Trade-off:* visitors need a GitHub account or must use the profile's public contact options.
 
 **DD-03 — No CSS framework and no web fonts.**
+
 - *Chosen because:* keeps each page under 200 KB (NFR-06), no third-party requests (privacy), and full
   control over contrast and focus styles. System fonts include Kazakh Cyrillic letters.
 - *Trade-off:* more hand-written CSS than with Bootstrap/Tailwind.
@@ -122,3 +125,11 @@ files; the only client-side storage is one `localStorage` key (`lang`) with no p
 | Fonts | Operating-system fonts (Segoe UI, Roboto, Georgia…) — not distributed | Licensed with the OS |
 | Python standard library (`json`, `html`, `pathlib`) | python.org | PSF License |
 | No photographs, icon packs or third-party libraries are used. | | |
+
+## 7. Rendered diagrams
+
+![Use-case diagram (PlantUML)](diagrams/png/use-case.png)
+
+![Sequence diagram — language switching (Mermaid)](diagrams/png/sequence-language-switch.png)
+
+![Component diagram (Mermaid)](diagrams/png/components.png)
