@@ -18,7 +18,7 @@
 | C-12 | Privacy statement | Contact | ✔ | ✔ | ✔ | Owner |
 | C-13 | Navigation, buttons, page titles, meta descriptions, skip link, 404 text | All | ✔ | ✔ | ✔ | Owner (UI strings in `content/*.json` → `ui`) |
 | C-14 | Logo and favicon (red sun over a mountain), night sky, snow-capped mountain, forest hills; moodboards used only as inspiration, none of their images used | All / Home | — | — | — | Original SVG made in code for this project (MIT) |
-| C-15 | Photographs | — | — | — | — | **None used.** No photos of the owner or other people are published. |
+| C-15 | Four photos of the owner (Grade 11, 1st, 2nd, 3rd year) on the Education page | Education | ✔ alt | ✔ alt | ✔ alt | Owner's own photos, supplied by her for publication. Cropped to 4:5 and resized to 640×800; re-encoded so EXIF/GPS metadata is removed; other people visible at the edge of the 1st-year photo were cropped out. A kitten photo and a koi drawing from Pinterest were rejected (unknown author/licence). |
 | C-16 | Third-party icons, fonts, certificates | — | — | — | — | **None used.** System fonts only. |
 
 ## 2. Classification of personal details
