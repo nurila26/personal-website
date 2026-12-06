@@ -1,0 +1,377 @@
+{
+  "site_name": "Nurila Ongarova",
+  "language_short": "ENG",
+  "language_name": "English",
+  "og_locale": "en_US",
+  "ui": {
+    "skip": "Skip to content",
+    "menu": "Menu",
+    "nav_label": "Main navigation",
+    "lang_label": "Choose language",
+    "new_tab": "opens in a new tab",
+    "tags": "Topics",
+    "footer": "Built as TSIS #01 for Software Engineering, KBTU.",
+    "privacy_link": "Privacy"
+  },
+  "hero": {
+    "label": "Introduction",
+    "kicker": "Future analyst · Information Systems",
+    "facts": [
+      {
+        "value": "KBTU",
+        "label": "University"
+      },
+      {
+        "value": "3rd year",
+        "label": "Information Systems"
+      },
+      {
+        "value": "3",
+        "label": "Languages: KK · RU · EN"
+      }
+    ]
+  },
+  "error404": {
+    "title": "English",
+    "text": "This page does not exist or was moved.",
+    "link": "Go to the home page"
+  },
+  "pages": {
+    "index": {
+      "nav": "Home",
+      "title": "Home",
+      "description": "Nurila Ongarova — 3rd-year Information Systems student at KBTU who wants to become an analyst.",
+      "h1": "Hi, I'm Nurila Ongarova",
+      "lead": "I am a 3rd-year Information Systems student at Kazakh-British Technical University (KBTU). I like turning data into clear answers, and I am preparing for a career as an analyst.",
+      "sections": [
+        {
+          "heading": "On this site",
+          "items": [
+            {
+              "meta": "01",
+              "title": "Education",
+              "text": "KBTU, my major and my school.",
+              "link": {
+                "href": "education.html",
+                "label": "Open"
+              }
+            },
+            {
+              "meta": "02",
+              "title": "Portfolio",
+              "text": "Completed subjects and projects.",
+              "link": {
+                "href": "portfolio.html",
+                "label": "Open"
+              }
+            },
+            {
+              "meta": "03",
+              "title": "Activities",
+              "text": "Hobbies, achievements and life outside classes.",
+              "link": {
+                "href": "activities.html",
+                "label": "Open"
+              }
+            },
+            {
+              "meta": "04",
+              "title": "Plans",
+              "text": "Where I am heading next.",
+              "link": {
+                "href": "plans.html",
+                "label": "Open"
+              }
+            },
+            {
+              "meta": "05",
+              "title": "Contact",
+              "text": "How to reach me and how this site handles privacy.",
+              "link": {
+                "href": "contact.html",
+                "label": "Open"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "education": {
+      "nav": "Education",
+      "title": "Education",
+      "description": "Education of Nurila Ongarova: Information Systems at KBTU and Secondary School No. 99 in Baikonur.",
+      "h1": "Education",
+      "lead": "My path from school to university.",
+      "sections": [
+        {
+          "heading": "Timeline",
+          "layout": "timeline",
+          "items": [
+            {
+              "meta": "Now · 3rd year",
+              "title": "Kazakh-British Technical University (KBTU)",
+              "text": "Bachelor's programme in Information Systems. The programme combines programming, databases, networks and the analysis of how organisations use information.",
+              "tags": [
+                "Information Systems",
+                "Bachelor"
+              ]
+            },
+            {
+              "meta": "Before KBTU",
+              "title": "Secondary School No. 99, Baikonur",
+              "text": "General secondary education. Mathematics was my favourite subject, which later led me to Information Systems."
+            }
+          ]
+        }
+      ]
+    },
+    "portfolio": {
+      "nav": "Portfolio",
+      "title": "Portfolio",
+      "description": "Completed subjects and projects of Nurila Ongarova, Information Systems student at KBTU.",
+      "h1": "Portfolio",
+      "lead": "Subjects I have completed at KBTU and what I learned in each of them.",
+      "sections": [
+        {
+          "heading": "Completed subjects",
+          "items": [
+            {
+              "meta": "ADS",
+              "title": "Algorithms and Data Structures",
+              "text": "Time and memory complexity, sorting and searching, stacks, queues, trees, graphs and hash tables.",
+              "tags": [
+                "Algorithms",
+                "Complexity"
+              ]
+            },
+            {
+              "meta": "PP1",
+              "title": "Programming Principles 1",
+              "text": "First programming course in C++: variables, conditions, loops, functions, arrays and basic problem solving.",
+              "tags": [
+                "C++",
+                "Basics"
+              ]
+            },
+            {
+              "meta": "PP2",
+              "title": "Programming Principles 2",
+              "text": "Programming in Python: data structures, files, modules, object-oriented programming and small practical programs.",
+              "tags": [
+                "Python",
+                "OOP"
+              ]
+            },
+            {
+              "meta": "WEB",
+              "title": "Web Development",
+              "text": "How websites work: HTML, CSS, JavaScript, the client–server model and building the front-end and back-end parts of a web application.",
+              "tags": [
+                "HTML/CSS",
+                "JavaScript",
+                "HTTP"
+              ]
+            },
+            {
+              "meta": "DB",
+              "title": "Databases",
+              "text": "Relational model, ER diagrams, normalisation, SQL queries, keys and transactions.",
+              "tags": [
+                "SQL",
+                "ER modelling"
+              ]
+            },
+            {
+              "meta": "NET",
+              "title": "Computer Networks",
+              "text": "OSI and TCP/IP models, IP addressing and subnetting, routing, TCP/UDP and application protocols such as HTTP and DNS.",
+              "tags": [
+                "TCP/IP",
+                "Routing"
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Projects",
+          "intro": "This website is my first public project on GitHub. New projects will be added here as I publish them.",
+          "items": [
+            {
+              "meta": "2026",
+              "title": "This website",
+              "text": "A trilingual personal website built with an AI coding assistant, a small Python static-site generator and plain HTML, CSS and JavaScript.",
+              "tags": [
+                "Python",
+                "HTML/CSS",
+                "i18n"
+              ],
+              "link": {
+                "href": "https://github.com/nurila26",
+                "label": "Source code on GitHub"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "activities": {
+      "nav": "Activities",
+      "title": "Activities",
+      "description": "Hobbies, achievements and extracurricular activities of Nurila Ongarova.",
+      "h1": "Beyond the classroom",
+      "lead": "What I do outside lectures: sport, mountains, music and helping school students with mathematics.",
+      "sections": [
+        {
+          "heading": "Hobbies and interests",
+          "items": [
+            {
+              "meta": "Sport",
+              "title": "Volleyball",
+              "text": "My favourite active hobby — a team game that teaches quick decisions and communication."
+            },
+            {
+              "meta": "Outdoors",
+              "title": "Hiking in the mountains",
+              "text": "Trips to the mountains are how I rest from studying and recharge."
+            },
+            {
+              "meta": "Music",
+              "title": "Singing",
+              "text": "I love to sing — it is my way to relax and express emotions."
+            },
+            {
+              "meta": "Series",
+              "title": "Series and anime",
+              "text": "I enjoy watching different Netflix series and anime."
+            }
+          ]
+        },
+        {
+          "heading": "Milestones",
+          "intro": "I do not have competition awards yet, so here are the steps I am proud of so far.",
+          "items": [
+            {
+              "meta": "KBTU",
+              "title": "Core Information Systems courses completed",
+              "text": "Algorithms and Data Structures, Programming Principles 1–2, Web Development, Databases and Computer Networks."
+            },
+            {
+              "meta": "2026",
+              "title": "First public website",
+              "text": "Designed, built, tested and launched this trilingual website as an engineering project."
+            }
+          ]
+        },
+        {
+          "heading": "Extracurricular activities",
+          "items": [
+            {
+              "meta": "Work",
+              "title": "Mathematics curator at Juz40",
+              "text": "I work as a mathematics curator at Juz40, an online course that prepares school students for the UNT (ҰБТ). I help students understand topics and answer their questions.",
+              "tags": [
+                "Mathematics",
+                "Mentoring",
+                "EdTech"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "plans": {
+      "nav": "Plans",
+      "title": "Plans",
+      "description": "Future study and career plans of Nurila Ongarova: becoming an analyst.",
+      "h1": "Future plans",
+      "lead": "I want to become a systems or business analyst — a person who connects business needs with IT solutions.",
+      "sections": [
+        {
+          "heading": "Roadmap",
+          "layout": "timeline",
+          "items": [
+            {
+              "meta": "Now",
+              "title": "Finish my bachelor's degree at KBTU",
+              "text": "Complete the Information Systems programme and choose analysis-related electives and a diploma topic."
+            },
+            {
+              "meta": "Next",
+              "title": "Build analyst skills",
+              "text": "Practise SQL, requirements gathering, process modelling (BPMN, UML) and data visualisation."
+            },
+            {
+              "meta": "Then",
+              "title": "Internship as a junior analyst",
+              "text": "Find an internship as a junior systems or business analyst and work on real projects."
+            }
+          ]
+        },
+        {
+          "heading": "Why analysis",
+          "items": [
+            {
+              "title": "I like structure",
+              "text": "Breaking a complex problem into clear requirements is the part of IT I enjoy most."
+            },
+            {
+              "title": "I like explaining",
+              "text": "Working as a curator taught me to explain difficult things simply — a key analyst skill."
+            }
+          ]
+        }
+      ]
+    },
+    "contact": {
+      "nav": "Contact",
+      "title": "Contact",
+      "description": "How to contact Nurila Ongarova and the privacy statement of this website.",
+      "h1": "Contact",
+      "lead": "You can write to my university e-mail or find me on GitHub.",
+      "sections": [
+        {
+          "heading": "Professional links",
+          "items": [
+            {
+              "meta": "E-mail",
+              "title": "n_onggarova@kbtu.kz",
+              "text": "University e-mail — the best way to contact me.",
+              "link": {
+                "href": "mailto:n_onggarova@kbtu.kz",
+                "label": "Write an e-mail"
+              }
+            },
+            {
+              "meta": "GitHub",
+              "title": "github.com/nurila26",
+              "text": "My code and study projects.",
+              "link": {
+                "href": "https://github.com/nurila26",
+                "label": "Open GitHub profile"
+              }
+            }
+          ]
+        },
+        {
+          "id": "privacy",
+          "heading": "Privacy statement",
+          "layout": "list",
+          "items": [
+            {
+              "title": "What this site does not collect",
+              "text": "This website has no forms, cookies, analytics or trackers. It does not store any information about visitors. Only your language choice is saved in your own browser."
+            },
+            {
+              "title": "What I chose not to publish",
+              "text": "My phone number, home address, grades, ID numbers and documents are intentionally not published here."
+            },
+            {
+              "title": "External links",
+              "text": "Links to GitHub open a third-party website with its own privacy policy. E-mail is shared only as a university address."
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
