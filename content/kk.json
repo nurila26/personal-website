@@ -39,7 +39,7 @@
           "heading": "Бұл сайтта",
           "items": [
             {"meta": "01", "title": "Білім", "text": "ҚБТУ, мамандығым және мектебім.", "link": {"href": "education.html", "label": "Ашу"}},
-            {"meta": "02", "title": "Портфолио", "text": "Өтken пәндер мен жобалар.", "link": {"href": "portfolio.html", "label": "Ашу"}},
+            {"meta": "02", "title": "Портфолио", "text": "Өткен пәндер мен жобалар.", "link": {"href": "portfolio.html", "label": "Ашу"}},
             {"meta": "03", "title": "Белсенділік", "text": "Хоббилер, жетістіктер және оқудан тыс өмір.", "link": {"href": "activities.html", "label": "Ашу"}},
             {"meta": "04", "title": "Жоспарлар", "text": "Алдағы мақсаттарым.", "link": {"href": "plans.html", "label": "Ашу"}},
             {"meta": "05", "title": "Байланыс", "text": "Менімен қалай байланысуға болады және сайттың құпиялылық саясаты.", "link": {"href": "contact.html", "label": "Ашу"}}
