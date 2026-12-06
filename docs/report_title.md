@@ -15,7 +15,7 @@
 **Final commit / release:** d958b84, tag `v1.0`
 
 
-**Vibe-coding platform / AI tool:** Claude (Anthropic), model Claude Opus 5.5, via claude.ai
+**Vibe-coding platform / AI tool:** Claude (Anthropic), model Claude Opus 5.5, via claude.ai; banner image: Google Gemini (text-only prompt)
 
 **Hosting:** InfinityFree (free plan, free subdomain)
 

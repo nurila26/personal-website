@@ -323,6 +323,71 @@ copied from the screenshots. Tests: 26/26.
 
 ---
 
+## Exchange 12 — Design questions, copyright and the final banner (13:25–14:48)
+
+**Prompts (exact, in order):**
+
+> давай сначала полностью разберемся с дизайном сайта спроси у меня вопросы ато то что делаешь мне конкретно не нравится
+
+> *(answers to multiple-choice questions)* reference «Голубое небо и облака»; background «Тёмный (тёмно-синий/графит)»; font «Современный тонкий»; dislike «Рисунок горы/пейзажа»; then «Не нравится небо/облака» → «Своё фото неба/природы»
+
+> *(a kitten photo; to the question about its author: «Нет, из Pinterest/интернета»)*
+
+> мне нравится эта эстетика но я считаю нужно добавить баннер на главный экран.добавь фото которое я скинула на фон где написано имя и хочу   чтобы ты сделал это фото тож темным *(with a downloaded koi drawing)*
+
+> помтавь прям это фото на фон только сделай пмод дизайн сайта и темнее
+
+> да свабодная лизенция брала с пинтерест *(the pin page showed no licence)*
+
+> тогда нарисуй прям точь в точь так но темным
+
+> тогда придумай мне идею что  делать
+
+> сделай фон таким *(a Gemini recolour of the same drawing)*
+
+**Responses (summary):** the assistant asked structured questions instead of guessing and built a version for each
+answer. It **declined** to publish the kitten photo, the Pinterest koi drawing, an exact redraw of it and the
+Gemini recolour, because the author and licence were unknown and the recolour copied the original composition; it
+explained that the assignment requires the source and licence of every image (T2). It offered legal alternatives
+and a way to use AI honestly — a new Gemini chat with a **text-only** prompt:
+
+> Wide 16:9 website banner, deep dark navy-black background. Two koi fish swimming in a circle on the right side: one silver-white, one dark slate-grey, with long flowing ribbon-like fins, delicate fine-line ink illustration style. Thin red hatched lines of mist that look like distant mountains. A few white line-drawn blossoms. The left half is mostly empty dark space for text. Calm, elegant, Japanese ink style. No text, no letters, no watermark.
+
+The owner generated the banner image this way (confirmed in the chat: «Gemini, новый чат, только текст»). The
+assistant resized it, removed its metadata and placed it behind the name. Tests: 26/26.
+
+**My evaluation:** *(to be written by the owner)*
+
+---
+
+## Exchange 13 — Photo timeline, theme switch and water animation (14:50–15:39)
+
+**Prompts (exact):**
+
+> мне все нравится теперь дай зипку с этим дизайном я посмотрю и емсли что скажу что менять и обязательно должна быть темная тема и можешь мсделать переключатель на светлую тему
+
+> оно не выглядит как  ты скинул *(screenshot of the deployed site: new pages with an old stylesheet)*
+
+> почему только главный экран в этом стиле? поменяй все страинцы в один стиль
+
+> на эту страницу хочу добавить свои фотки с разных времен по хронолгоии  начиная с 11 класса и до сейчас как можно сделть покажи как будет выглядеть и я скину сови фотки
+
+> тут по очереди с 11 класса до 3 курса *(four own photos)*
+
+> я хочу чтобы на сацйте была анимация и чтобы рыби естественно двигались и по всему сайту была такая анимация чтобы как будто вода движется  когда капли падают
+
+> нормально но сделай так чтобы было много движении воды при касании  и нажатии
+
+**Responses (summary):** dark/light theme switch (FR-12, T-27); fix of defect **D-06** (the live site served a
+stale cached stylesheet → versioned asset URLs); the banner on every page; a mock-up of the photo timeline with
+placeholders, then the owner's four photos — cropped, other people at the edge of one photo removed, EXIF/GPS
+metadata stripped, alt text in three languages; the page-weight test corrected to count photos; the pond
+animation (FR-13, T-28) with swimming koi, drops, splash and ripple trail, disabled for reduced motion. Tests: 28/28.
+
+**My evaluation:** *(to be written by the owner)*
+
+---
+
 ## AI-use record (summary)
 
 | Tool & date | Prompt summary | Output used | Problems found | Changes made | Verification sources |
@@ -334,6 +399,8 @@ copied from the screenshots. Tests: 26/26.
 | same (separate agent) | Code review | 12 findings | Wrong cookie claim, hidden content, small tap targets | 8 accepted, 3 corrected, 1 rejected | InfinityFree forum, Chrome measurements |
 | same | Apply review | Iteration 2 | Mobile layout glitch (D-03) | Fixed | Screenshots, tests 25/25 |
 | same | Dislike of design and text | Redesign "lotus & sea", professional texts | Kazakh text unnatural | Rewritten | Own reading, tests 25/25 |
+| Claude + Google Gemini | Design questions; Pinterest images; Gemini text-only prompt | Final "koi at night" banner | Third-party images (copyright) | Rejected; own Gemini image used | Pin page (no licence), owner's confirmation |
+| Claude | Theme switch, photos, animation | FR-12, FR-13, photo timeline | Stale CSS on live site (D-06); other people in a photo | Versioned assets; photo cropped | Live site check by owner, tests 28/28 |
 | same | Too sweet → dark Japanese style | Final "night mountain" theme | Mobile header wrapped | Fixed | Tests 26/26, screenshots |
 | same | Second moodboard (sakura web design) | "Sakura editorial" theme | Overflow at 320 px (D-05) | Fixed, T-23 extended | Tests 26/26, screenshots |
 | same | RUP photo, StudySync, moodboard | Full course list, StudySync, dark theme | Course descriptions drafted from titles; RU menu wrapped (D-04) | Checked by me; fixed + test T-26 | RUP, screenshots, tests 26/26 |
