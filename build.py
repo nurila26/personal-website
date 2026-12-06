@@ -29,57 +29,45 @@ SAFE_HREF = re.compile(r"^(https://|mailto:)|^[\w-]+\.html(#[\w-]+)?$")
 SAFE_ID = re.compile(r"^[a-z][\w-]*$")
 
 
-LOTUS_MARK = (  # sakura flower logo
-    '<circle cx="32" cy="32" r="32" fill="#a3304f"/><g transform="translate(32 33)">'
-    + "".join(f'<ellipse cx="0" cy="-10" rx="7.5" ry="11" transform="rotate({i * 72})" fill="#fde3ea"/>' for i in range(5))
-    + '<circle r="4.5" fill="#e9707f"/></g>'
+LOGO_MARK = (  # logo: red sun over a mountain line
+    '<rect width="64" height="64" rx="10" fill="#ece6da"/><circle cx="32" cy="26" r="11" fill="#d0473b"/>'
+    '<path d="M8 52L26 34l6 6 8-10 16 22z" fill="#0d1520"/>'
 )
 
-# Original illustration drawn for this site: a cherry-blossom branch in front of a rising sun
-# (decorative, generated from simple shapes).
-def _flower(x: float, y: float, r: float, rot: float = 0, light: bool = False) -> str:
-    fill = "#fbe1e8" if light else "#f6c3cf"
-    edge = "#e79aae"
-    petals = "".join(
-        f'<ellipse cx="0" cy="{-r * .55:.1f}" rx="{r * .42:.1f}" ry="{r * .6:.1f}" '
-        f'transform="rotate({rot + i * 72:.0f})" fill="{fill}" stroke="{edge}" stroke-width=".8"/>'
-        for i in range(5)
-    )
-    centre = f'<circle r="{r * .2:.1f}" fill="#c9466a"/>' + "".join(
-        f'<circle cx="{r * .32:.1f}" cy="0" r="1.1" fill="#9c2f4c" transform="rotate({i * 45 + rot:.0f})"/>'
-        for i in range(8)
-    )
-    return f'<g transform="translate({x} {y})">{petals}{centre}</g>'
-
-
-def _bud(x: float, y: float, rot: float) -> str:
-    return (f'<g transform="translate({x} {y}) rotate({rot})"><ellipse rx="4" ry="7" fill="#e58aa2"/>'
-            f'<path d="M-3 4q3 6 6 0" fill="#6f3b2e"/></g>')
-
-
-_FLOWERS = [(300, 70, 22, 10), (262, 112, 18, 40, True), (338, 128, 20, 70), (214, 150, 16, 20),
-            (180, 196, 20, 55, True), (240, 206, 15, 5), (128, 232, 18, 30), (96, 284, 14, 64, True),
-            (372, 60, 15, 22, True), (318, 178, 14, 48), (150, 160, 12, 12, True), (70, 330, 12, 80)]
-_BUDS = [(232, 96, -30), (160, 220, 40), (350, 96, 10), (110, 262, -20), (200, 176, 60)]
-
-HERO_ART = (
-    '<svg viewBox="0 0 420 420" preserveAspectRatio="xMidYMid slice" focusable="false">'
-    '<defs><radialGradient id="sun" cx=".45" cy=".4" r=".6"><stop offset="0" stop-color="#f6a1aa"/>'
-    '<stop offset=".7" stop-color="#e9707f"/><stop offset="1" stop-color="#e9707f" stop-opacity="0"/></radialGradient></defs>'
-    '<circle cx="250" cy="250" r="150" fill="url(#sun)" opacity=".85"/>'
-    '<g class="sway">'
-    '<path d="M430 20C380 40 330 60 300 74S230 120 210 150 150 220 120 240 70 300 60 340" '
-    'stroke="#5b2f27" stroke-width="9" fill="none" stroke-linecap="round"/>'
-    '<path d="M300 74c20 20 30 40 38 56M210 150c14 20 24 38 30 56M120 240c-10 18-20 32-26 46M260 110c-8-10-18-14-30-14" '
-    'stroke="#5b2f27" stroke-width="5" fill="none" stroke-linecap="round"/>'
-    + "".join(_bud(*b) for b in _BUDS)
-    + "".join(_flower(*f) for f in _FLOWERS)
+# Original illustrations drawn for this site (decorative): a night sky with drifting clouds, and a
+# snow-capped volcano with dark forested hills that rises in front of the name.
+HERO_SKY = (
+    '<svg class="hero__sky" viewBox="0 0 1200 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">'
+    '<g fill="#fff" opacity=".7">'
+    + "".join(f'<circle cx="{x}" cy="{y}" r="{r}"/>' for x, y, r in
+              [(90, 60, 1.4), (230, 120, 1), (380, 40, 1.2), (520, 90, .9), (700, 50, 1.3), (860, 110, 1),
+               (990, 40, 1.4), (1120, 90, 1), (160, 190, .8), (1050, 180, .9)])
     + '</g>'
-    + "".join(
-        f'<ellipse class="petal-fall" cx="{x}" cy="{y}" rx="5" ry="8" fill="#f6c3cf" transform="rotate({r} {x} {y})"/>'
-        for x, y, r in [(330, 40, 20), (260, 20, -30), (380, 140, 45), (200, 60, 10)]
-    )
-    + '</svg>'
+    '<circle cx="1085" cy="235" r="24" fill="#d0473b" opacity=".9"/>'
+    '<g fill="#dfe7f1">'
+    '<g class="hero-cloud" opacity=".1"><ellipse cx="240" cy="300" rx="220" ry="26"/><ellipse cx="330" cy="285" rx="120" ry="20"/></g>'
+    '<g class="hero-cloud slow" opacity=".08"><ellipse cx="900" cy="330" rx="260" ry="24"/><ellipse cx="820" cy="316" rx="120" ry="18"/></g>'
+    '</g></svg>'
+)
+
+HERO_MOUNT = (
+    '<svg class="hero__mount" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">'
+    '<defs><linearGradient id="rock" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a4f6b"/>'
+    '<stop offset="1" stop-color="#1b283a"/></linearGradient>'
+    '<linearGradient id="snow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f6fa"/>'
+    '<stop offset="1" stop-color="#b9c7d8"/></linearGradient></defs>'
+    '<path d="M180 400L520 58Q560 40 600 40T680 58L1020 400z" fill="url(#rock)"/>'
+    '<path d="M520 58Q560 40 600 40T680 58L780 158 748 150 724 176 700 150 676 182 650 154 624 186 600 158 '
+    '574 188 550 154 524 180 500 150 470 168 452 150 420 158z" fill="url(#snow)"/>'
+    '<path d="M600 40L560 190M600 40L640 196M600 40L600 168" stroke="#9fb0c4" stroke-width="2" opacity=".5"/>'
+    '<path d="M0 400V300Q120 250 260 280T520 300 800 270 1040 290 1200 260V400z" fill="#16222f"/>'
+    '<g fill="#0f1823">'
+    + "".join(f'<path d="M{x} 400V{y}l14 -30 14 30V400z"/>' for x, y in
+              [(20, 330), (60, 320), (110, 340), (150, 316), (900, 330), (950, 312), (1000, 334), (1050, 320),
+               (1100, 338), (1150, 318)])
+    + '</g>'
+    '<path d="M0 400V350Q200 320 420 352T820 342 1200 340V400z" fill="#0d1520"/>'
+    '</svg>'
 )
 
 
@@ -209,7 +197,8 @@ def render_page(lang: str, page: str, data: dict[str, dict]) -> str:
     if page == "index":
         head = render_hero(doc, p["h1"], lead) + f'<aside class="motto reveal" aria-label="{esc(doc["hero"]["motto_label"])}"><p>{esc(doc["hero"]["motto"])}</p></aside>'
     else:
-        head = f'<header class="page-head"><h1>{esc(p["h1"])}</h1>{lead}</header>'
+        head = (f'<header class="page-head"><p class="eyebrow">{esc(doc["site_name"])} / {esc(p["nav"])}</p>'
+                f'<h1>{esc(p["h1"])}</h1>{lead}</header>')
 
 
     return f"""<!DOCTYPE html>
@@ -224,7 +213,7 @@ def render_page(lang: str, page: str, data: dict[str, dict]) -> str:
 <meta property="og:description" content="{esc(p["description"])}">
 <meta property="og:locale" content="{esc(doc["og_locale"])}">
 <meta property="og:url" content="{SITE_URL}/{lang}/{fname}">
-<meta name="theme-color" content="#a3304f">
+<meta name="theme-color" content="#0d1520">
 <link rel="canonical" href="{SITE_URL}/{lang}/{fname}">
 {alternates}
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
@@ -236,7 +225,7 @@ def render_page(lang: str, page: str, data: dict[str, dict]) -> str:
 <header class="site-header">
   <div class="wrap site-header__inner">
     <a class="brand" href="index.html" aria-label="{esc(doc["site_name"])} — {esc(doc["pages"]["index"]["nav"])}">
-      <svg class="brand__mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">{LOTUS_MARK}</svg>
+      <svg class="brand__mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">{LOGO_MARK}</svg>
       <span class="brand__name">{esc(doc["site_name"])}</span>
     </a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
@@ -277,15 +266,21 @@ def render_hero(doc: dict, h1: str, lead: str) -> str:
         f'<li><span class="fact__value">{esc(f["value"])}</span><span class="fact__label">{esc(f["label"])}</span></li>'
         for f in h["facts"]
     )
+    name = "".join(f"<span>{esc(part)}</span>" for part in h1.split(" ", 1))
+    side = f'{h["facts"][0]["value"]} · {h["facts"][1]["label"]}'
     return f"""<section class="hero" aria-label="{esc(h["label"])}">
-      <div class="hero__text">
+      <div class="hero__scene">
+        {HERO_SKY}
         <p class="hero__kicker">{esc(h["kicker"])}</p>
-        <h1>{esc(h1)}</h1>
-        {lead}
+        <h1>{name}</h1>
+        {HERO_MOUNT}
+        <span class="hero__side" aria-hidden="true">{esc(side)}</span>
         <a class="cta" href="portfolio.html">{esc(doc["ui"]["cta"])}<span class="cta__arrow" aria-hidden="true"></span></a>
+      </div>
+      <div class="hero__intro">
+        {lead}
         <ul class="facts reveal" role="list">{facts}</ul>
       </div>
-      <figure class="hero__art" aria-hidden="true">{HERO_ART}</figure>
     </section>"""
 
 
