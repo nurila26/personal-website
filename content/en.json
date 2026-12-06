@@ -130,67 +130,215 @@
       "title": "Portfolio",
       "description": "Completed coursework and projects of Nurila Ongarova, Information Systems student at KBTU.",
       "h1": "Portfolio",
-      "lead": "Core coursework completed at KBTU and the skills each course developed.",
+      "lead": "All courses from my individual study plan: completed in the 1st and 2nd year, and current courses of the 5th semester.",
       "sections": [
         {
-          "heading": "Completed coursework",
+          "heading": "1st year — completed",
           "items": [
             {
-              "meta": "ADS",
-              "title": "Algorithms and Data Structures",
-              "text": "Analysis of time and memory complexity; sorting and searching; stacks, queues, trees, graphs and hash tables.",
-              "tags": [
-                "Algorithms",
-                "Complexity analysis"
-              ]
-            },
-            {
-              "meta": "PP1",
+              "meta": "CSCI1103 · Sem 1",
               "title": "Programming Principles 1",
               "text": "Programming fundamentals in C++: variables, control flow, functions, arrays and algorithmic problem solving.",
               "tags": [
-                "C++",
-                "Fundamentals"
+                "C++"
               ]
             },
             {
-              "meta": "PP2",
+              "meta": "MAT1245 · Sem 1",
+              "title": "Calculus 1",
+              "text": "Limits, continuity, derivatives and their applications, introduction to integrals.",
+              "tags": [
+                "Mathematics"
+              ]
+            },
+            {
+              "meta": "MATH1203 · Sem 1",
+              "title": "Linear Algebra for Engineers",
+              "text": "Matrices, determinants, systems of linear equations, vector spaces and eigenvalues.",
+              "tags": [
+                "Mathematics"
+              ]
+            },
+            {
+              "meta": "INFT1101 · Sem 1",
+              "title": "Information and Communication Technologies",
+              "text": "Basics of computer systems, networks and internet services, data processing and digital tools.",
+              "tags": [
+                "ICT"
+              ]
+            },
+            {
+              "meta": "HUM1101 · Sem 1",
+              "title": "History of Kazakhstan",
+              "text": "History of Kazakhstan from ancient times to independence (state examination).",
+              "tags": [
+                "Humanities"
+              ]
+            },
+            {
+              "meta": "CSCI1204 · Sem 2",
               "title": "Programming Principles 2",
               "text": "Programming in Python: data structures, file handling, modules and object-oriented programming.",
               "tags": [
-                "Python",
-                "OOP"
+                "Python"
               ]
             },
             {
-              "meta": "WEB",
-              "title": "Web Development",
-              "text": "Client–server architecture, HTTP, HTML, CSS and JavaScript; building the front-end and back-end of web applications.",
+              "meta": "MAT1246 · Sem 2",
+              "title": "Calculus 2",
+              "text": "Integration techniques and applications, sequences and series.",
               "tags": [
-                "HTML/CSS",
-                "JavaScript",
-                "HTTP"
+                "Mathematics"
               ]
             },
             {
-              "meta": "DB",
+              "meta": "CSCI1102 · Sem 2",
+              "title": "Discrete Structures",
+              "text": "Logic, sets, relations, combinatorics, graphs and methods of proof.",
+              "tags": [
+                "Mathematics",
+                "Logic"
+              ]
+            },
+            {
+              "meta": "HUM1141 · Sem 2",
+              "title": "Socio-Political Knowledge Module",
+              "text": "Political science, sociology, cultural studies and psychology.",
+              "tags": [
+                "Humanities"
+              ]
+            },
+            {
+              "meta": "Sem 1–2",
+              "title": "Foreign Language (English)",
+              "text": "Academic English: reading, writing, listening and speaking.",
+              "tags": [
+                "English"
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "2nd year — completed",
+          "items": [
+            {
+              "meta": "STAT2201 · Sem 3",
+              "title": "Statistics",
+              "text": "Descriptive statistics, probability, distributions, hypothesis testing and regression — a foundation for data analysis.",
+              "tags": [
+                "Statistics",
+                "Data analysis"
+              ]
+            },
+            {
+              "meta": "CSCI2104 · Sem 3",
               "title": "Databases",
               "text": "Relational model, ER modelling, normalisation, SQL queries, keys, constraints and transactions.",
               "tags": [
                 "SQL",
-                "ER modelling"
+                "ER"
               ]
             },
             {
-              "meta": "NET",
-              "title": "Computer Networks",
-              "text": "OSI and TCP/IP models, IP addressing and subnetting, routing, TCP/UDP and application protocols such as HTTP and DNS.",
+              "meta": "CSCI2105 · Sem 3",
+              "title": "Algorithms and Data Structures",
+              "text": "Analysis of time and memory complexity; sorting and searching; stacks, queues, trees, graphs and hash tables.",
               "tags": [
-                "TCP/IP",
-                "Routing"
+                "Algorithms"
+              ]
+            },
+            {
+              "meta": "CSCI3115 · Sem 3",
+              "title": "Computer Systems Architecture",
+              "text": "Data representation, processor organisation, instruction sets and the memory hierarchy.",
+              "tags": [
+                "Hardware"
+              ]
+            },
+            {
+              "meta": "INFT2205 · Sem 4",
+              "title": "Web Development",
+              "text": "Client–server architecture, HTTP, HTML, CSS and JavaScript; building the front-end and back-end of web applications.",
+              "tags": [
+                "HTML/CSS",
+                "JavaScript"
+              ]
+            },
+            {
+              "meta": "INFT2102 · Sem 4",
+              "title": "IT Infrastructure and Computer Networks",
+              "text": "OSI and TCP/IP models, IP addressing and subnetting, routing, network services and IT infrastructure of an organisation.",
+              "tags": [
+                "Networks",
+                "TCP/IP"
+              ]
+            },
+            {
+              "meta": "CSCI2106 · Sem 4",
+              "title": "Object-Oriented Programming and Design",
+              "text": "Classes and objects, inheritance, polymorphism, design principles, design patterns and UML class diagrams.",
+              "tags": [
+                "OOP",
+                "UML"
+              ]
+            },
+            {
+              "meta": "Sem 3–4",
+              "title": "Kazakh (Russian) Language",
+              "text": "Language for academic and professional communication.",
+              "tags": [
+                "Languages"
+              ]
+            },
+            {
+              "meta": "PHE108 · Sem 3–4",
+              "title": "Physical Education",
+              "text": "Physical training and healthy lifestyle.",
+              "tags": [
+                "Sport"
               ]
             }
           ]
+        },
+        {
+          "heading": "3rd year, 5th semester — in progress",
+          "items": [
+            {
+              "meta": "CSCI2208 · Sem 5",
+              "title": "Software Development Tools",
+              "text": "Tools that support the software development process: development environments, version control, building and testing.",
+              "tags": [
+                "Git",
+                "Testing"
+              ]
+            },
+            {
+              "meta": "INFT3107 · Sem 5",
+              "title": "Fundamentals of Information Systems",
+              "text": "Types and components of information systems, their role in organisations and their life cycle.",
+              "tags": [
+                "Information Systems"
+              ]
+            },
+            {
+              "meta": "INFT3106 · Sem 5",
+              "title": "Business Fundamentals for Information Systems",
+              "text": "How companies work: business functions, processes and management, and how information systems support them.",
+              "tags": [
+                "Business",
+                "Processes"
+              ]
+            },
+            {
+              "meta": "INFT3105 · Sem 5",
+              "title": "Fundamentals of Cybersecurity",
+              "text": "Threats and vulnerabilities, basics of cryptography, authentication and network security.",
+              "tags": [
+                "Security"
+              ]
+            }
+          ],
+          "intro": "Courses I am taking this semester."
         },
         {
           "heading": "Projects",

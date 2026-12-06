@@ -8,7 +8,7 @@
 | C-02 | Key facts (KBTU, 3rd year, 3 languages) | Home | ✔ | ✔ | ✔ | Owner |
 | C-03 | KBTU, Information Systems, 3rd year | Education | ✔ | ✔ | ✔ | Owner |
 | C-04 | Secondary School No. 99, Baikonur | Education | ✔ | ✔ | ✔ | Owner |
-| C-05 | Six completed subjects with descriptions (ADS, PP1 C++, PP2 Python, Web Development, Databases, Computer Networks) | Portfolio | ✔ | ✔ | ✔ | Subject list: owner; descriptions: AI draft based on typical course content, checked by owner |
+| C-05 | All courses of the individual study plan (RUP): 1st and 2nd year completed, 5th semester in progress, with codes and descriptions | Portfolio | ✔ | ✔ | ✔ | Course list and codes: owner's official study plan (RUP); descriptions: AI draft based on course titles, checked by owner. No grades published |
 | C-06 | Project: this website | Portfolio | ✔ | ✔ | ✔ | Owner |
 | C-07 | Hobbies: volleyball, hiking, singing, series & anime | Activities | ✔ | ✔ | ✔ | Owner |
 | C-08 | Milestones (completed courses, first public website) | Activities | ✔ | ✔ | ✔ | Owner — no competition awards yet, stated honestly |
