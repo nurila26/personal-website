@@ -8,7 +8,7 @@
 | Public URL | https://nurila.free.je |
 | HTTPS | Free subdomains are automatically protected by InfinityFree's system-wide SSL certificate (custom certificates are no longer offered for them); HTTP → HTTPS redirect in `.htaccess` |
 | Upload method | InfinityFree File Manager → `htdocs/` → *Upload & Unzip* of the release archive (`dist/` contents incl. `.htaccess`) |
-| Release | Git tag `v1.0`, final commit `674028f` |
+| Release | Git tag `v1.0`, final commit `d958b84` |
 | Launch date | 2026-12-06 |
 | Repository | https://github.com/nurila26/personal-website |
 
