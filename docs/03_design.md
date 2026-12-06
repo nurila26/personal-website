@@ -28,8 +28,8 @@ Desktop (≥ 761 px):
 |                                                         ( ҚАЗ | РУС | ENG )|
 +--------------------------------------------------------------------------+
 |  ( Future analyst · Information Systems )        +--------------------+  |
-|  +--------+ +--------+ +--------+                 |  ▂ ▃ ▅ ▆ █  /      |  |
-|  | KBTU   | |3rd year| |   3    |                 |  bar chart (SVG)   |  |
+|  +--------+ +--------+ +--------+                 |  lotus at dusk     |  |
+|  | KBTU   | |3rd year| |   3    |                 |  illustration(SVG) |  |
 |  +--------+ +--------+ +--------+                 +--------------------+  |
 |  H1  Hi, I'm Nurila Ongarova                                             |
 |  Lead paragraph ...                                                      |

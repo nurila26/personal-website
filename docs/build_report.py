@@ -28,7 +28,7 @@ pre { background: #f7f5f0; border: 1px solid #e0dbcf; padding: 6px 8px; font-siz
       white-space: pre; overflow: hidden; page-break-inside: avoid; }
 pre code { background: none; }
 blockquote { border-left: 3px solid #0b6e5f; margin: 6px 0; padding: 2px 10px; color: #3a4460; background: #f7f5f0; }
-img { max-width: 100%; max-height: 190mm; display: block; margin: 6px auto; border: 1px solid #ddd; }
+img { max-width: 100%; max-height: 150mm; display: block; margin: 6px auto; border: 1px solid #ddd; }
 figure { margin: 8px 0; page-break-inside: avoid; }
 figcaption { text-align: center; font-size: 8.4pt; color: #46506a; }
 .title { page-break-after: always; padding-top: 55mm; }
@@ -56,6 +56,11 @@ def main() -> None:
         tmp = Path(tmp)
         (tmp / "r.css").write_text(CSS, encoding="utf-8")
         md = tmp / "report.md"
+        import re
+        pending = sorted(set(re.findall(r"PENDING_[A-Z0-9]+", body)))
+        if pending:
+            print("WARNING: not yet filled:", ", ".join(pending))
+        body = re.sub(r"PENDING_[A-Z0-9]+", "*(to be completed)*", body)
         md.write_text(body, encoding="utf-8")
         title_html = subprocess.run(["pandoc", "-f", "markdown", "-t", "html5"], input=meta,
                                     capture_output=True, text=True, check=True).stdout
