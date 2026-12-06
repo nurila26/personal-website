@@ -11,7 +11,8 @@
     "new_tab": "opens in a new tab",
     "tags": "Skills and topics",
     "footer": "Built as TSIS #01 for Software Engineering, KBTU.",
-    "privacy_link": "Privacy"
+    "privacy_link": "Privacy",
+    "cta": "View portfolio"
   },
   "hero": {
     "label": "Introduction",

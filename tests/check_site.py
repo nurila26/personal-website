@@ -278,8 +278,13 @@ def browser_checks(base: str | None = None) -> None:
 
         sm = b.new_context(viewport={"width": 320, "height": 640})
         s = sm.new_page()
-        s.goto(f"{base}/ru/portfolio.html")
-        check("T-23", "NFR-01: no horizontal scroll at 320 px", not s.evaluate("document.documentElement.scrollWidth > window.innerWidth"))
+        wide = []
+        for l in LANGS:
+            for name in PAGES:
+                s.goto(f"{base}/{l}/{name}.html")
+                if s.evaluate("document.documentElement.scrollWidth > window.innerWidth"):
+                    wide.append(f"{l}/{name}")
+        check("T-23", "NFR-01: no horizontal scroll at 320 px on all 18 pages", not wide, str(wide))
 
         nojs = b.new_context(java_script_enabled=False, viewport={"width": 375, "height": 812})
         n = nojs.new_page()

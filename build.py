@@ -29,57 +29,58 @@ SAFE_HREF = re.compile(r"^(https://|mailto:)|^[\w-]+\.html(#[\w-]+)?$")
 SAFE_ID = re.compile(r"^[a-z][\w-]*$")
 
 
-LOTUS_MARK = (
-    '<rect width="64" height="64" rx="18" fill="#1c2f4d"/><g transform="translate(32 44)">'
-    '<path d="M0 0C-16-4-24-14-24-20C-14-20-5-12 0 0z" fill="#f6dde4"/>'
-    '<path d="M0 0C16-4 24-14 24-20C14-20 5-12 0 0z" fill="#f6dde4"/>'
-    '<path d="M0 0C-9-8-11-20-7-30C-2-22 1-10 0 0z" fill="#e7a9b9"/>'
-    '<path d="M0 0C9-8 11-20 7-30C2-22-1-10 0 0z" fill="#e7a9b9"/>'
-    '<path d="M0 0C-5-10-5-24 0-34C5-24 5-10 0 0z" fill="#d98ca0"/></g>'
-    '<path d="M12 50q5-3 10 0t10 0 10 0 10 0" stroke="#7fa88c" stroke-width="2.5" fill="none" stroke-linecap="round"/>'
+LOTUS_MARK = (  # sakura flower logo
+    '<circle cx="32" cy="32" r="32" fill="#a3304f"/><g transform="translate(32 33)">'
+    + "".join(f'<ellipse cx="0" cy="-10" rx="7.5" ry="11" transform="rotate({i * 72})" fill="#fde3ea"/>' for i in range(5))
+    + '<circle r="4.5" fill="#e9707f"/></g>'
 )
 
-# Original illustration drawn for this site: lotus on a mountain lake at dusk (decorative).
-HERO_ART = """<svg viewBox="0 0 400 360" focusable="false">
-  <defs>
-    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2b4d"/><stop offset=".55" stop-color="#6b5a86"/><stop offset=".85" stop-color="#e79aaf"/><stop offset="1" stop-color="#f7c9b8"/></linearGradient>
-    <linearGradient id="lake" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b4f78"/><stop offset="1" stop-color="#0f1c30"/></linearGradient>
-    <linearGradient id="petalA" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#fbe4ea"/><stop offset="1" stop-color="#f2a7bb"/></linearGradient>
-    <linearGradient id="petalB" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#f8d2dc"/><stop offset="1" stop-color="#e2809b"/></linearGradient>
-    <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd9e2" stop-opacity=".75"/><stop offset="1" stop-color="#ffd9e2" stop-opacity="0"/></radialGradient>
-    <clipPath id="frame"><path d="M0 334V170C0 76 90 0 200 0s200 76 200 170v164a26 26 0 0 1-26 26H26A26 26 0 0 1 0 334z"/></clipPath>
-  </defs>
-  <g clip-path="url(#frame)">
-    <rect width="400" height="360" fill="url(#sky)"/>
-    <g fill="#fff"><circle class="twinkle" cx="80" cy="60" r="1.6"/><circle class="twinkle" cx="130" cy="34" r="1.2"/><circle class="twinkle" cx="260" cy="46" r="1.5"/><circle class="twinkle" cx="320" cy="82" r="1.1"/><circle class="twinkle" cx="190" cy="70" r="1"/><circle class="twinkle" cx="350" cy="120" r="1.3"/><circle class="twinkle" cx="52" cy="112" r="1"/></g>
-    <path class="twinkle" d="M300 38l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#fff"/>
-    <circle cx="282" cy="168" r="26" fill="#ffd7cf" opacity=".9"/>
-    <path d="M0 200L52 140l40 34 58-76 54 62 38-30 60 66 40-30 58 44v40H0z" fill="#3a4d74"/>
-    <path d="M0 214l70-48 46 32 50-36 60 44 46-26 62 40 66-24v40H0z" fill="#25385a"/>
-    <rect y="206" width="400" height="154" fill="url(#lake)"/>
-    <path d="M262 212h40l-6 10h-28zM268 230h28l-4 8h-20zM274 248h16l-2 6h-12z" fill="#ffd7cf" opacity=".45"/>
-    <path class="wave-a" d="M-20 236q30-8 60 0t60 0 60 0 60 0 60 0 60 0 60 0 60 0" stroke="#8fa9d6" stroke-width="2" fill="none" stroke-linecap="round" opacity=".45"/>
-    <path class="wave-b" d="M-20 280q25-7 50 0t50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0" stroke="#8fa9d6" stroke-width="2" fill="none" stroke-linecap="round" opacity=".35"/>
-    <path class="wave-a" d="M-20 324q35-8 70 0t70 0 70 0 70 0 70 0 70 0" stroke="#8fa9d6" stroke-width="2" fill="none" stroke-linecap="round" opacity=".25"/>
-    <ellipse cx="70" cy="296" rx="48" ry="14" fill="#2f5a4a"/><path d="M70 296l42 2-34 10z" fill="#132238"/>
-    <ellipse cx="334" cy="318" rx="40" ry="12" fill="#376653"/><path d="M334 318l-38-2 32 10z" fill="#132238"/>
-    <ellipse cx="200" cy="230" rx="120" ry="70" fill="url(#glow)"/>
-    <g class="lotus-float">
-      <ellipse cx="200" cy="270" rx="80" ry="16" fill="#2f5a4a"/>
-      <ellipse cx="200" cy="267" rx="72" ry="12" fill="#4a7d63"/>
-      <g transform="translate(200 264)">
-        <path d="M0 0C-50-4-86-30-92-54C-58-52-22-30 0 0z" fill="url(#petalA)"/>
-        <path d="M0 0C50-4 86-30 92-54C58-52 22-30 0 0z" fill="url(#petalA)"/>
-        <path d="M0 0C-36-14-54-52-48-86C-26-66-6-36 0 0z" fill="url(#petalA)"/>
-        <path d="M0 0C36-14 54-52 48-86C26-66 6-36 0 0z" fill="url(#petalA)"/>
-        <path d="M0 0C-24-22-30-64-18-104C-4-76 4-40 0 0z" fill="url(#petalB)"/>
-        <path d="M0 0C24-22 30-64 18-104C4-76-4-40 0 0z" fill="url(#petalB)"/>
-        <path d="M0 0C-14-30-14-80 0-118C14-80 14-30 0 0z" fill="#e2809b"/>
-        <path d="M0-6C-4-34-4-70 0-100C4-70 4-34 0-6z" fill="#fbe4ea" opacity=".55"/>
-      </g>
-    </g>
-  </g>
-</svg>"""
+# Original illustration drawn for this site: a cherry-blossom branch in front of a rising sun
+# (decorative, generated from simple shapes).
+def _flower(x: float, y: float, r: float, rot: float = 0, light: bool = False) -> str:
+    fill = "#fbe1e8" if light else "#f6c3cf"
+    edge = "#e79aae"
+    petals = "".join(
+        f'<ellipse cx="0" cy="{-r * .55:.1f}" rx="{r * .42:.1f}" ry="{r * .6:.1f}" '
+        f'transform="rotate({rot + i * 72:.0f})" fill="{fill}" stroke="{edge}" stroke-width=".8"/>'
+        for i in range(5)
+    )
+    centre = f'<circle r="{r * .2:.1f}" fill="#c9466a"/>' + "".join(
+        f'<circle cx="{r * .32:.1f}" cy="0" r="1.1" fill="#9c2f4c" transform="rotate({i * 45 + rot:.0f})"/>'
+        for i in range(8)
+    )
+    return f'<g transform="translate({x} {y})">{petals}{centre}</g>'
+
+
+def _bud(x: float, y: float, rot: float) -> str:
+    return (f'<g transform="translate({x} {y}) rotate({rot})"><ellipse rx="4" ry="7" fill="#e58aa2"/>'
+            f'<path d="M-3 4q3 6 6 0" fill="#6f3b2e"/></g>')
+
+
+_FLOWERS = [(300, 70, 22, 10), (262, 112, 18, 40, True), (338, 128, 20, 70), (214, 150, 16, 20),
+            (180, 196, 20, 55, True), (240, 206, 15, 5), (128, 232, 18, 30), (96, 284, 14, 64, True),
+            (372, 60, 15, 22, True), (318, 178, 14, 48), (150, 160, 12, 12, True), (70, 330, 12, 80)]
+_BUDS = [(232, 96, -30), (160, 220, 40), (350, 96, 10), (110, 262, -20), (200, 176, 60)]
+
+HERO_ART = (
+    '<svg viewBox="0 0 420 420" preserveAspectRatio="xMidYMid slice" focusable="false">'
+    '<defs><radialGradient id="sun" cx=".45" cy=".4" r=".6"><stop offset="0" stop-color="#f6a1aa"/>'
+    '<stop offset=".7" stop-color="#e9707f"/><stop offset="1" stop-color="#e9707f" stop-opacity="0"/></radialGradient></defs>'
+    '<circle cx="250" cy="250" r="150" fill="url(#sun)" opacity=".85"/>'
+    '<g class="sway">'
+    '<path d="M430 20C380 40 330 60 300 74S230 120 210 150 150 220 120 240 70 300 60 340" '
+    'stroke="#5b2f27" stroke-width="9" fill="none" stroke-linecap="round"/>'
+    '<path d="M300 74c20 20 30 40 38 56M210 150c14 20 24 38 30 56M120 240c-10 18-20 32-26 46M260 110c-8-10-18-14-30-14" '
+    'stroke="#5b2f27" stroke-width="5" fill="none" stroke-linecap="round"/>'
+    + "".join(_bud(*b) for b in _BUDS)
+    + "".join(_flower(*f) for f in _FLOWERS)
+    + '</g>'
+    + "".join(
+        f'<ellipse class="petal-fall" cx="{x}" cy="{y}" rx="5" ry="8" fill="#f6c3cf" transform="rotate({r} {x} {y})"/>'
+        for x, y, r in [(330, 40, 20), (260, 20, -30), (380, 140, 45), (200, 60, 10)]
+    )
+    + '</svg>'
+)
 
 
 def esc(text: str) -> str:
@@ -223,7 +224,7 @@ def render_page(lang: str, page: str, data: dict[str, dict]) -> str:
 <meta property="og:description" content="{esc(p["description"])}">
 <meta property="og:locale" content="{esc(doc["og_locale"])}">
 <meta property="og:url" content="{SITE_URL}/{lang}/{fname}">
-<meta name="theme-color" content="#0d1726">
+<meta name="theme-color" content="#a3304f">
 <link rel="canonical" href="{SITE_URL}/{lang}/{fname}">
 {alternates}
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
@@ -281,6 +282,7 @@ def render_hero(doc: dict, h1: str, lead: str) -> str:
         <p class="hero__kicker">{esc(h["kicker"])}</p>
         <h1>{esc(h1)}</h1>
         {lead}
+        <a class="cta" href="portfolio.html">{esc(doc["ui"]["cta"])}<span class="cta__arrow" aria-hidden="true"></span></a>
         <ul class="facts reveal" role="list">{facts}</ul>
       </div>
       <figure class="hero__art" aria-hidden="true">{HERO_ART}</figure>
