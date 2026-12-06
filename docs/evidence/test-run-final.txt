@@ -9,7 +9,7 @@ PASS  T-08  No phone numbers, ID numbers or grades on any page (privacy)
 PASS  T-09  No words that mix Latin and Cyrillic letters (translation typos)               
 PASS  T-10  No placeholder text                                                            
 PASS  T-11  Kazakh-specific letters present in Kazakh pages (UTF-8 intact)                 found іғқңүұәө
-PASS  T-12  Page weight (HTML + all files it loads) < 600 KB on every page                 heaviest kk/education = 386 KB
+PASS  T-12  Page weight (HTML + all files it loads) < 600 KB on every page                 heaviest kk/education = 393 KB
 PASS  T-13  .htaccess forces HTTPS, UTF-8 and custom 404                                   
 PASS  T-14  No secrets committed in the repository                                         
 PASS  T-15  Text colour pairs meet WCAG AA contrast 4.5:1 (dark and light theme)           dark: ink/paper=14.8, ink-soft/paper=8.6, accent/paper=9.9, ink-soft/card=7.7, accent/card=8.9, ink-soft/paper-2=8.1, accent/paper-2=9.4 | light: ink/paper=15.0, ink-soft/paper=6.5, accent/paper=6.3, ink-soft/card=7.0, accent/card=6.9, ink-soft/paper-2=6.0, accent/paper-2=5.8
@@ -23,7 +23,8 @@ PASS  T-22  AC-05: mobile menu opens, aria-expanded=true, tap targets ≥ 44 px
 PASS  T-23  NFR-01: no horizontal scroll at 320 px on all 18 pages                         
 PASS  T-24  Graceful failure: without JavaScript nav is visible and content readable       
 PASS  T-27  Theme switch: dark by default, light is applied and remembered on other pages  
+PASS  T-28  Pond animation runs normally and is switched off for prefers-reduced-motion    
 PASS  T-26  Desktop header fits on one line in every language (1200, 1366 px)              
 PASS  T-25  No JavaScript console errors on 18 pages                                       
 
-27/27 checks passed
+28/28 checks passed

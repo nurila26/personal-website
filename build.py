@@ -208,8 +208,10 @@ def render_page(lang: str, page: str, data: dict[str, dict]) -> str:
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/style.css?v={asset_version("style.css")}">
 <script src="../assets/main.js?v={asset_version("main.js")}"></script>
+<script src="../assets/pond.js?v={asset_version("pond.js")}" defer></script>
 </head>
 <body data-page="{page}">
+<svg class="filters" width="0" height="0" aria-hidden="true" focusable="false"><filter id="water" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.006 0.018" numOctaves="2" seed="4" result="n"><animate attributeName="baseFrequency" dur="14s" values="0.006 0.018;0.008 0.022;0.006 0.018" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n" scale="9" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
 <a class="skip-link" href="#main">{esc(ui["skip"])}</a>
 <header class="site-header">
   <div class="wrap site-header__inner">

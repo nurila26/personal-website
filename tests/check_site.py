@@ -313,6 +313,15 @@ def browser_checks(base: str | None = None) -> None:
         check("T-27", "Theme switch: dark by default, light is applied and remembered on other pages",
               before is None and after == "light" and pressed == "true", f"before={before} after={after} pressed={pressed}")
 
+        pc = b.new_context(viewport={"width": 1366, "height": 900}).new_page()
+        pc.goto(f"{base}/en/index.html"); pc.wait_for_timeout(600)
+        has_pond = pc.evaluate("!!document.querySelector('canvas.pond')")
+        rm = b.new_context(viewport={"width": 1366, "height": 900}, reduced_motion="reduce").new_page()
+        rm.goto(f"{base}/en/index.html"); rm.wait_for_timeout(600)
+        rm_pond = rm.evaluate("!!document.querySelector('canvas.pond')")
+        check("T-28", "Pond animation runs normally and is switched off for prefers-reduced-motion",
+              has_pond and not rm_pond, f"normal={has_pond} reduced={rm_pond}")
+
         tall = []
         for w in (1366, 1200):
             hp = b.new_context(viewport={"width": w, "height": 800}).new_page()

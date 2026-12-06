@@ -63,7 +63,7 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 
-html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; background: var(--paper); }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
 
 body {
   margin: 0;
@@ -277,6 +277,12 @@ h3 { font: 600 1.12rem/1.35 var(--font-sans); }
 
 .tags { list-style: none; padding: 0; margin: .9rem 0 0; display: flex; flex-wrap: wrap; gap: .4rem; }
 .tags li { font: 500 .72rem/1.4 var(--font-mono); padding: .2rem .55rem; border: 1px solid var(--line); border-radius: 4px; color: var(--ink-soft); }
+
+/* Pond animation (pond.js) and water ripple on banners */
+.pond { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+.filters { position: absolute; width: 0; height: 0; overflow: hidden; }
+.js .hero__photo { filter: url(#water); animation: breathe 18s ease-in-out infinite; }
+@keyframes breathe { 0%, 100% { transform: scale(1.02); } 50% { transform: scale(1.06) translate(-.6%, .4%); } }
 
 /* Photo cards (education timeline) */
 .card--photo { display: grid; grid-template-columns: 170px 1fr; gap: 1.5rem; align-items: center; padding: .9rem; }

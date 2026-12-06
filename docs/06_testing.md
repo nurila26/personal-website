@@ -17,6 +17,7 @@
 | — UTF-8 and Kazakh letters | NFR-08 | T-02, T-11, M-03 | Pass |
 | — Contrast ≥ 4.5:1 (dark and light theme) | NFR-03 | T-15 | Pass |
 | — Theme switch | FR-12 | T-27 | Pass |
+| — Pond animation, reduced motion respected | FR-13, NFR-03 | T-28 | Pass |
 | — Page weight < 600 KB | NFR-06 | T-12 | Pass |
 | — HTTPS, headers, no secrets | NFR-05 | T-13, T-14, M-07 | Pass |
 | — Content separated, build validates | NFR-07 | `build.py validate()` | Pass |
@@ -24,7 +25,7 @@
 T-xx = automated (`tests/check_site.py`), M-xx = manual. The results of M-01…M-07 on the deployed site
 and the user test are recorded in section 4 and in `08_launch.md`.
 
-## 2. Automated tests (27 checks)
+## 2. Automated tests (28 checks)
 
 Run: `python3 build.py && python3 tests/check_site.py --browser`. Tools: Python, Playwright with Google Chrome
 (desktop 1366×900, mobile 375×812 touch, 320×640, JavaScript disabled).
@@ -56,6 +57,7 @@ Run: `python3 build.py && python3 tests/check_site.py --browser`. Tools: Python,
 | T-23 | Responsive | No horizontal scroll at 320 px on all 18 pages (extended after D-05) |
 | T-24 | Dependability | Without JavaScript the navigation and content stay usable |
 | T-25 | Quality | No JavaScript console errors on 18 pages |
+| T-28 | Animation / a11y | Pond animation runs normally and is not started when `prefers-reduced-motion: reduce` (FR-13, NFR-03) |
 | T-27 | Theme | Dark by default; theme button switches to light and the choice is kept on other pages; light palette also passes T-15 (FR-12) |
 | T-26 | Responsive | Desktop header stays on one line in all languages at 1200 and 1366 px (added after D-04) |
 
