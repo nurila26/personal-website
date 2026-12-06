@@ -172,8 +172,10 @@ def render_page(lang: str, page: str, data: dict[str, dict]) -> str:
     if page == "index":
         head = render_hero(doc, p["h1"], lead) + f'<aside class="motto reveal" aria-label="{esc(doc["hero"]["motto_label"])}"><p>{esc(doc["hero"]["motto"])}</p></aside>'
     else:
-        head = (f'<header class="page-head"><p class="eyebrow">{esc(doc["site_name"])} / {esc(p["nav"])}</p>'
-                f'<h1>{esc(p["h1"])}</h1>{lead}</header>')
+        idx = PAGES.index(page)
+        head = (f'<header class="page-head page-head--{page}">{HERO_IMAGE}'
+                f'<div class="page-head__content"><p class="eyebrow">{idx:02d} / {esc(p["nav"])}</p>'
+                f'<h1>{esc(p["h1"])}</h1>{lead}</div></header>')
 
 
     return f"""<!DOCTYPE html>

@@ -153,7 +153,25 @@ a:hover { color: #fff; text-decoration-thickness: 2px; }
 main { display: block; padding-bottom: 5rem; overflow-x: clip; }
 main:focus { outline: none; }
 
-.page-head { padding: 4rem 0 1rem; max-width: 52rem; border-bottom: 1px solid var(--line); margin-bottom: 1rem; }
+.page-head {
+  position: relative; overflow: hidden; isolation: isolate; margin: 1.5rem 0 1rem; border-radius: 20px;
+  min-height: clamp(260px, 38vh, 340px); display: flex; align-items: flex-end;
+  background: #0e1422; border: 1px solid var(--line); box-shadow: var(--shadow);
+}
+.page-head::after {
+  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background: linear-gradient(90deg, rgba(13,21,32,.9) 0%, rgba(13,21,32,.6) 45%, rgba(13,21,32,.15) 80%);
+}
+.page-head .hero__photo { object-position: 85% 40%; }
+.page-head--education .hero__photo { object-position: 70% 20%; }
+.page-head--portfolio .hero__photo { object-position: 90% 70%; }
+.page-head--activities .hero__photo { object-position: 75% 85%; }
+.page-head--plans .hero__photo { object-position: 95% 30%; }
+.page-head--contact .hero__photo { object-position: 80% 60%; }
+.page-head__content { position: relative; z-index: 1; padding: clamp(1.6rem, 4vw, 3rem); max-width: 48rem; }
+.page-head h1 { color: #fff; font-weight: 200; font-size: clamp(2.6rem, 6vw, 4.8rem); margin-bottom: .7rem; }
+.page-head .lead { color: #d5dde7; }
+.page-head .eyebrow { color: #9cc3e6; }
 .eyebrow {
   margin: 0 0 1rem; font: 500 .75rem/1.4 var(--font-mono); letter-spacing: .18em; text-transform: uppercase; color: var(--steel);
 }
@@ -307,7 +325,8 @@ h3 { font: 600 1.12rem/1.35 var(--font-sans); }
   .site-header__inner { flex-wrap: wrap; }
   .menu-toggle { padding: .4rem .8rem; }
   .section__title::after { display: none; }
-  .page-head { padding-top: 2.4rem; }
+  .page-head { min-height: 240px; }
+  .page-head::after { background: linear-gradient(180deg, rgba(13,21,32,.5) 0%, rgba(13,21,32,.88) 70%); }
 }
 
 @media (max-width: 420px) {
