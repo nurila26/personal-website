@@ -6,7 +6,9 @@ import tempfile
 from pathlib import Path
 
 DOCS = Path(__file__).resolve().parent
-OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else DOCS.parent / "01_Report.pdf"
+AI_MODE = len(sys.argv) > 1 and sys.argv[1] == "ai"
+ARGS = sys.argv[2:] if AI_MODE else sys.argv[1:]
+OUT = Path(ARGS[0]) if ARGS else DOCS.parent / ("03_AI_Evidence.pdf" if AI_MODE else "01_Report.pdf")
 PARTS = ["01_requirements.md", "02_content_privacy_ethics.md", "03_design.md", "04_implementation.md",
          "05_multilingual_accessibility.md", "06_testing.md", "07_ai_workflow_review.md", "08_launch.md"]
 
@@ -38,12 +40,18 @@ nav#TOC ul { list-style: none; padding-left: 14px; }
 nav#TOC > ul { padding-left: 0; }
 nav#TOC a { color: #14213d; text-decoration: none; }
 a { color: #0b6e5f; }
+body > h1:first-of-type, header + h1 { page-break-before: avoid; }
+h2 { page-break-before: auto; }
 """
 
 
 def main() -> None:
-    meta = (DOCS / "report_title.md").read_text(encoding="utf-8")
-    body = "\n\n".join((DOCS / p).read_text(encoding="utf-8") for p in PARTS)
+    if AI_MODE:
+        meta = ""
+        body = (DOCS / "ai_evidence.md").read_text(encoding="utf-8")
+    else:
+        meta = (DOCS / "report_title.md").read_text(encoding="utf-8")
+        body = "\n\n".join((DOCS / p).read_text(encoding="utf-8") for p in PARTS)
     with tempfile.TemporaryDirectory() as tmp:
         tmp = Path(tmp)
         (tmp / "r.css").write_text(CSS, encoding="utf-8")
@@ -51,9 +59,10 @@ def main() -> None:
         md.write_text(body, encoding="utf-8")
         title_html = subprocess.run(["pandoc", "-f", "markdown", "-t", "html5"], input=meta,
                                     capture_output=True, text=True, check=True).stdout
-        (tmp / "before.html").write_text(f'<div class="title">{title_html}</div>', encoding="utf-8")
+        (tmp / "before.html").write_text(f'<div class="title">{title_html}</div>' if meta else "", encoding="utf-8")
         html = DOCS / "_report.html"
-        subprocess.run(["pandoc", str(md), "-s", "--toc", "--toc-depth=2", "-c", str(tmp / "r.css"),
+        toc = [] if AI_MODE else ["--toc", "--toc-depth=2"]
+        subprocess.run(["pandoc", str(md), "-s", *toc, "-c", str(tmp / "r.css"),
                         "--embed-resources", "--resource-path", str(DOCS),
                         "-B", str(tmp / "before.html"), "--metadata", "title=TSIS #01 Report",
                         "--metadata", "lang=en", "-V", "title=", "-o", str(html)], check=True)
