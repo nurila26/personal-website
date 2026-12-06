@@ -9,6 +9,8 @@ from __future__ import annotations
 
 import html
 import json
+import os
+import re
 import shutil
 import sys
 from pathlib import Path
@@ -21,7 +23,10 @@ DIST = ROOT / "dist"
 # Order of languages in the switcher and order of pages in the navigation.
 LANGS = ["kk", "ru", "en"]
 PAGES = ["index", "education", "portfolio", "activities", "plans", "contact"]
-SITE_URL = "https://nurila.freedev.app"  # replaced by the real subdomain on deploy
+SITE_URL = os.environ.get("SITE_URL", "https://nurila.freedev.app").rstrip("/")  # public HTTPS address
+LAYOUTS = {"grid", "list", "timeline"}
+SAFE_HREF = re.compile(r"^(https://|mailto:)|^[\w-]+\.html(#[\w-]+)?$")
+SAFE_ID = re.compile(r"^[a-z][\w-]*$")
 
 
 def esc(text: str) -> str:
@@ -57,6 +62,16 @@ def validate(data: dict[str, dict]) -> None:
             sections = len(doc["pages"][page].get("sections", []))
             if sections != ref_sections:
                 errors.append(f"{lang}: pages.{page} has {sections} sections, en has {ref_sections}")
+        for page in doc["pages"].values():
+            for section in page.get("sections", []):
+                if section.get("layout", "grid") not in LAYOUTS:
+                    errors.append(f"{lang}: unknown layout {section.get('layout')!r}")
+                if not SAFE_ID.match(section.get("id", "s1")):
+                    errors.append(f"{lang}: unsafe section id {section.get('id')!r}")
+                for item in section.get("items", []):
+                    href = item.get("link", {}).get("href")
+                    if href is not None and not SAFE_HREF.match(href):
+                        errors.append(f"{lang}: unsafe or non-HTTPS link {href!r}")
         dump = json.dumps(doc, ensure_ascii=False)
         if "TODO" in dump or "lorem" in dump.lower():
             errors.append(f"{lang}: placeholder text found")
@@ -80,7 +95,7 @@ def render_item(item: dict, ui: dict) -> str:
         parts.append(f'<ul class="tags" aria-label="{esc(ui["tags"])}">{tags}</ul>')
     if item.get("link"):
         link = item["link"]
-        external = link["href"].startswith("http")
+        external = link["href"].startswith("https://")
         attrs = ' target="_blank" rel="noopener noreferrer"' if external else ""
         hint = f'<span class="visually-hidden"> ({esc(ui["new_tab"])})</span>' if external else ""
         parts.append(
@@ -124,22 +139,22 @@ def render_page(lang: str, page: str, data: dict[str, dict]) -> str:
         if other == lang:
             switch.append(
                 f'<li><a href="{fname}" aria-current="true" lang="{other}" hreflang="{other}" '
-                f'title="{esc(o["language_name"])}">{esc(o["language_short"])}</a></li>'
+                f'aria-label="{esc(o["language_short"])} — {esc(o["language_name"])}">{esc(o["language_short"])}</a></li>'
             )
         else:
             switch.append(
                 f'<li><a href="../{other}/{fname}" lang="{other}" hreflang="{other}" data-lang="{other}" '
-                f'title="{esc(o["language_name"])}">{esc(o["language_short"])}</a></li>'
+                f'aria-label="{esc(o["language_short"])} — {esc(o["language_name"])}">{esc(o["language_short"])}</a></li>'
             )
 
     alternates = "\n".join(
         f'<link rel="alternate" hreflang="{l}" href="{SITE_URL}/{l}/{fname}">' for l in LANGS
-    )
+    ) + f'\n<link rel="alternate" hreflang="x-default" href="{SITE_URL}/">'
 
     hero = ""
     if page == "index":
         hero = render_hero(doc)
-    lead = f'<p class="lead reveal">{esc(p["lead"])}</p>' if p.get("lead") else ""
+    lead = f'<p class="lead">{esc(p["lead"])}</p>' if p.get("lead") else ""
 
     return f"""<!DOCTYPE html>
 <html lang="{lang}" class="no-js">
@@ -152,13 +167,13 @@ def render_page(lang: str, page: str, data: dict[str, dict]) -> str:
 <meta property="og:title" content="{esc(p["title"])} · {esc(doc["site_name"])}">
 <meta property="og:description" content="{esc(p["description"])}">
 <meta property="og:locale" content="{esc(doc["og_locale"])}">
+<meta property="og:url" content="{SITE_URL}/{lang}/{fname}">
 <meta name="theme-color" content="#14213d">
 <link rel="canonical" href="{SITE_URL}/{lang}/{fname}">
 {alternates}
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/style.css">
-<script>document.documentElement.classList.replace("no-js","js");</script>
-<script src="../assets/main.js" defer></script>
+<script src="../assets/main.js"></script>
 </head>
 <body data-page="{page}">
 <a class="skip-link" href="#main">{esc(ui["skip"])}</a>
@@ -186,7 +201,7 @@ def render_page(lang: str, page: str, data: dict[str, dict]) -> str:
   <div class="wrap">
     {hero}
     <header class="page-head{' page-head--home' if page == 'index' else ''}">
-      <h1 class="reveal">{esc(p["h1"])}</h1>
+      <h1>{esc(p["h1"])}</h1>
       {lead}
     </header>
     {render_sections(p.get("sections", []), ui)}
@@ -250,7 +265,7 @@ def render_404(data: dict[str, dict]) -> str:
 <body>
 <main id="main" class="wrap err">
 <p class="err__code" aria-hidden="true">404</p>
-<h1>Page not found · Бет табылмады · Страница не найдена</h1>
+<h1>Page not found · <span lang="kk">Бет табылмады</span> · <span lang="ru">Страница не найдена</span></h1>
 {"".join(blocks)}
 </main>
 </body>
@@ -264,31 +279,20 @@ def render_root(data: dict[str, dict]) -> str:
         for l in LANGS
     )
     return f"""<!DOCTYPE html>
-<html lang="kk">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nurila Ongarova · Нұрила Оңғарова</title>
+<title>Nurila Ongarova</title>
 <meta name="description" content="Personal website of Nurila Ongarova, Information Systems student at KBTU.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/style.css">
-<script>
-(function () {{
-  var langs = ["kk", "ru", "en"], pick = null;
-  try {{ pick = localStorage.getItem("lang"); }} catch (e) {{}}
-  if (langs.indexOf(pick) < 0) {{
-    var nav = (navigator.languages || [navigator.language || ""]).map(function (l) {{ return String(l).slice(0, 2).toLowerCase(); }});
-    for (var i = 0; i < nav.length && !pick; i++) if (langs.indexOf(nav[i]) >= 0) pick = nav[i];
-  }}
-  if (langs.indexOf(pick) < 0) pick = "kk";
-  location.replace(pick + "/index.html");
-}})();
-</script>
+<script src="assets/root.js"></script>
 </head>
 <body>
 <main id="main" class="wrap err">
 <h1>Nurila Ongarova</h1>
-<p>Тілді таңдаңыз · Выберите язык · Choose a language</p>
+<p><span lang="kk">Тілді таңдаңыз</span> · <span lang="ru">Выберите язык</span> · <span lang="en">Choose a language</span></p>
 <ul class="lang-pick">{links}</ul>
 </main>
 </body>

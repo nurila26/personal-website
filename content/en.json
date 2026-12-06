@@ -27,7 +27,7 @@
       },
       {
         "value": "3",
-        "label": "Languages: KK · RU · EN"
+        "label": "Languages: ҚАЗ · РУС · ENG"
       }
     ]
   },
@@ -207,7 +207,7 @@
               ],
               "link": {
                 "href": "https://github.com/nurila26",
-                "label": "Source code on GitHub"
+                "label": "My GitHub profile"
               }
             }
           ]
@@ -359,7 +359,7 @@
           "items": [
             {
               "title": "What this site does not collect",
-              "text": "This website has no forms, cookies, analytics or trackers. It does not store any information about visitors. Only your language choice is saved in your own browser."
+              "text": "The site itself has no forms, analytics or trackers and sets no cookies. Only your language choice is saved in your own browser. The free hosting provider (InfinityFree) adds a technical anti-bot cookie named __test to every visit; it is not used by me."
             },
             {
               "title": "What I chose not to publish",

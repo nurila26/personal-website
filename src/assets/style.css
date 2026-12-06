@@ -1,13 +1,13 @@
 /* Nurila Ongarova — personal website
    Mobile-first stylesheet. No framework, no external fonts.
-   Colour pairs checked for WCAG AA contrast (see docs/06_testing.md). */
+   Colour pairs checked for WCAG AA contrast by tests/check_site.py (T-15). */
 
 :root {
   --paper: #f7f5f0;
   --paper-2: #efebe2;
-  --ink: #14213d;          /* 15.0:1 on --paper */
-  --ink-soft: #46506a;     /* 7.6:1 on --paper */
-  --accent: #0b6e5f;       /* 5.9:1 on --paper */
+  --ink: #14213d;          /* 14.7:1 on --paper */
+  --ink-soft: #46506a;     /* 7.4:1 on --paper */
+  --accent: #0b6e5f;       /* 5.7:1 on --paper */
   --accent-2: #c4572a;     /* decorative only */
   --line: #d9d3c5;
   --card: #ffffff;
@@ -102,7 +102,7 @@ a:hover { color: var(--ink); }
 
 .lang-switch ul { gap: 0; border: 1px solid var(--line); border-radius: 999px; padding: 3px; background: var(--card); }
 .lang-switch a {
-  display: inline-flex; align-items: center; justify-content: center; min-width: 48px; min-height: 38px;
+  display: inline-flex; align-items: center; justify-content: center; min-width: 48px; min-height: 44px;
   padding: 0 .65rem; border-radius: 999px; text-decoration: none; color: var(--ink-soft);
   font: 700 .82rem/1 var(--font-sans); letter-spacing: .05em;
 }
@@ -184,9 +184,9 @@ h1 { font-size: clamp(2rem, 4.5vw + .5rem, 3.3rem); margin: 0 0 .8rem; font-weig
 .lang-pick { list-style: none; padding: 0; display: flex; gap: .8rem; flex-wrap: wrap; }
 .lang-pick a { display: inline-block; padding: .7rem 1.2rem; border-radius: 999px; background: var(--ink); color: #fff; text-decoration: none; font-weight: 600; }
 
-/* ---------- Scroll reveal (only with JS) ---------- */
-.js .reveal { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease; }
-.js .reveal.is-visible { opacity: 1; transform: none; }
+/* ---------- Scroll reveal (only when main.js has started the observer) ---------- */
+.reveal-on .reveal { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease; }
+.reveal-on .reveal.is-visible { opacity: 1; transform: none; }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 860px) {
@@ -215,11 +215,11 @@ h1 { font-size: clamp(2rem, 4.5vw + .5rem, 3.3rem); margin: 0 0 .8rem; font-weig
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
-  .js .reveal { opacity: 1; transform: none; }
+  .reveal-on .reveal { opacity: 1; transform: none; }
 }
 
 @media print {
   .site-header, .site-footer, .hero__chart { display: none; }
-  .js .reveal { opacity: 1; transform: none; }
+  .reveal-on .reveal { opacity: 1; transform: none; }
   body { background: #fff; }
 }

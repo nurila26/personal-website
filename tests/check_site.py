@@ -271,7 +271,7 @@ def browser_checks(base: str | None = None) -> None:
         m.click(".menu-toggle")
         shown = m.locator("#site-nav").is_visible()
         expanded = m.get_attribute(".menu-toggle", "aria-expanded")
-        heights = m.eval_on_selector_all(".nav-list a", "els => els.map(e => e.getBoundingClientRect().height)")
+        heights = m.eval_on_selector_all("#site-nav a", "els => els.map(e => e.getBoundingClientRect().height)")
         ok = hidden_before and shown and expanded == "true" and min(heights) >= 44
         check("T-22", "AC-05: mobile menu opens, aria-expanded=true, tap targets ≥ 44 px", ok,
               f"hidden={hidden_before} shown={shown} expanded={expanded} min_h={min(heights):.0f}")

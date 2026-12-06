@@ -1,6 +1,10 @@
 /* Nurila Ongarova — small progressive enhancements.
-   The site works without this file: navigation and language links are plain HTML. */
-(function () {
+   Loaded in <head> without defer so the "js" class is set before the first paint
+   (no flash of the open mobile menu). If this file fails to load, the class is never
+   set and the page stays in its fully visible no-JS layout (review finding R-02). */
+document.documentElement.className = document.documentElement.className.replace("no-js", "js");
+
+document.addEventListener("DOMContentLoaded", function () {
   "use strict";
 
   // 1. Remember the chosen language (used by the root redirect, FR-09).
@@ -9,7 +13,7 @@
     try { localStorage.setItem("lang", value); } catch (e) { /* storage blocked: ignore */ }
   }
   saveLang(lang);
-  document.querySelectorAll("a[data-lang]").forEach(function (link) {
+  Array.prototype.forEach.call(document.querySelectorAll("a[data-lang]"), function (link) {
     link.addEventListener("click", function () { saveLang(link.getAttribute("data-lang")); });
   });
 
@@ -36,8 +40,7 @@
   var items = document.querySelectorAll(".reveal");
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (reduce || !("IntersectionObserver" in window)) {
-    items.forEach(function (el) { el.classList.add("is-visible"); });
-    return;
+    return; /* "reveal-on" is never added, so content is simply visible */
   }
   var observer = new IntersectionObserver(function (entries) {
     entries.forEach(function (entry) {
@@ -47,5 +50,6 @@
       }
     });
   }, { rootMargin: "0px 0px -5% 0px", threshold: 0.05 });
-  items.forEach(function (el) { observer.observe(el); });
-})();
+  document.documentElement.classList.add("reveal-on");
+  Array.prototype.forEach.call(items, function (el) { observer.observe(el); });
+});
