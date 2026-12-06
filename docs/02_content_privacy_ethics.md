@@ -1,0 +1,57 @@
+# T2. Content, privacy and ethical review
+
+## 1. Content inventory (all three languages)
+
+| # | Content item | Page | KK | RU | EN | Source / owner |
+|---|---|---|---|---|---|---|
+| C-01 | Name, short introduction, career goal | Home | ✔ | ✔ | ✔ | Nurila Ongarova (self-written, AI-edited, reviewed by owner) |
+| C-02 | Key facts (KBTU, 3rd year, 3 languages) | Home | ✔ | ✔ | ✔ | Owner |
+| C-03 | KBTU, Information Systems, 3rd year | Education | ✔ | ✔ | ✔ | Owner |
+| C-04 | Secondary School No. 99, Baikonur | Education | ✔ | ✔ | ✔ | Owner |
+| C-05 | Six completed subjects with descriptions (ADS, PP1 C++, PP2 Python, Web Development, Databases, Computer Networks) | Portfolio | ✔ | ✔ | ✔ | Subject list: owner; descriptions: AI draft based on typical course content, checked by owner |
+| C-06 | Project: this website | Portfolio | ✔ | ✔ | ✔ | Owner |
+| C-07 | Hobbies: volleyball, hiking, singing, series & anime | Activities | ✔ | ✔ | ✔ | Owner |
+| C-08 | Milestones (completed courses, first public website) | Activities | ✔ | ✔ | ✔ | Owner — no competition awards yet, stated honestly |
+| C-09 | Mathematics curator at Juz40 (UNT preparation) | Activities | ✔ | ✔ | ✔ | Owner |
+| C-10 | Plans: systems / business analyst roadmap | Plans | ✔ | ✔ | ✔ | Owner |
+| C-11 | University e-mail, GitHub link | Contact | ✔ | ✔ | ✔ | Owner |
+| C-12 | Privacy statement | Contact | ✔ | ✔ | ✔ | Owner |
+| C-13 | Navigation, buttons, page titles, meta descriptions, skip link, 404 text | All | ✔ | ✔ | ✔ | Owner (UI strings in `content/*.json` → `ui`) |
+| C-14 | Logo "NO", favicon, hero bar chart | All / Home | — | — | — | Original SVG made in code for this project (MIT) |
+| C-15 | Photographs | — | — | — | — | **None used.** No photos of the owner or other people are published. |
+| C-16 | Third-party icons, fonts, certificates | — | — | — | — | **None used.** System fonts only. |
+
+## 2. Classification of personal details
+
+| Detail | Class | Decision |
+|---|---|---|
+| Full name | Public | Published |
+| University, major, year of study | Public | Published |
+| Previous school (number and city) | Public | Published (no years of study, no class) |
+| Completed subjects | Public | Published (names and topics only) |
+| Grades, GPA, transcript | Private | **Omitted** (brief forbids grades) |
+| Hobbies | Public | Published |
+| Part-time work at Juz40 (role only) | Public | Published without salary, schedule or students' names |
+| University e-mail | Public (professional) | Published — institutional address, not personal |
+| GitHub username | Public | Published |
+| Personal e-mail, phone, messengers | Private | **Omitted** |
+| Home address, city of residence | Private | **Omitted** |
+| Date of birth, IIN, passport/ID numbers | Private | **Omitted** |
+| Photos of the owner | Private | **Omitted** in this release |
+| Information about other people (students, colleagues, friends) | Private (third parties) | **Omitted** — no permission needed because nobody else is named or shown |
+
+## 3. Privacy and ethical risk assessment
+
+| Risk | Example on this site | Likelihood | Mitigation |
+|---|---|---|---|
+| **Oversharing** | Listing school + city + hobbies could help locate a person | Low–Medium | Only the city of the school (not of residence) is given; no photos, no dates of birth, no address; every detail classified above |
+| **Copyright** | Using stock photos, icon packs or copied texts | Low | Only original SVG graphics and system fonts; all texts written for this site; code licensed MIT; reuse table in T3 |
+| **False claims** | AI suggesting invented awards, projects or exaggerated skills | High (AI tends to embellish) | AI was instructed not to invent facts; "Achievements" replaced by honest "Milestones" because there are no awards yet; only one project (this site) is listed; subject descriptions checked by the owner |
+| **Bias in generated text** | Generic, gendered or culturally one-sided wording; weaker quality in Kazakh than in English | Medium | Owner reviewed all three languages; Kazakh text checked separately; neutral professional tone; automated check T-09 found a mixed-alphabet typo in Kazakh |
+| **Account security** | Hosting/GitHub accounts taken over and site defaced | Medium | Strong unique passwords and two-factor authentication on GitHub and InfinityFree accounts; FTP/hosting passwords never stored in the repository (automated check T-14); no login on the site itself, so no visitor credentials to leak |
+| **Visitor privacy** | Tracking visitors | Low | No cookies, analytics, forms or third-party scripts; one `localStorage` key stores only the language code |
+
+## 4. Contact method
+
+The Contact page offers the **university e-mail** (`mailto:` link) and the **GitHub profile**. No form is used,
+so visitors' data is never stored by the site, and no personal phone number or personal e-mail is exposed.
