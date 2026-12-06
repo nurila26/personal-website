@@ -29,44 +29,35 @@ SAFE_HREF = re.compile(r"^(https://|mailto:)|^[\w-]+\.html(#[\w-]+)?$")
 SAFE_ID = re.compile(r"^[a-z][\w-]*$")
 
 
-LOGO_MARK = (  # logo: red sun over a mountain line
-    '<rect width="64" height="64" rx="10" fill="#ece6da"/><circle cx="32" cy="26" r="11" fill="#d0473b"/>'
-    '<path d="M8 52L26 34l6 6 8-10 16 22z" fill="#0d1520"/>'
+LOGO_MARK = (  # logo: initials on a sky-blue tile with a small cloud
+    '<rect width="64" height="64" rx="12" fill="#3f7fb8"/>'
+    '<path d="M14 44a8 8 0 0 1 3-15 11 11 0 0 1 21-3 9 9 0 0 1 12 9 7 7 0 0 1-2 14H20a7 7 0 0 1-6-5z" fill="#fff"/>'
 )
 
-# Original illustrations drawn for this site (decorative): a night sky with drifting clouds, and a
-# snow-capped volcano with dark forested hills that rises in front of the name.
+# Original illustration generated for this site (decorative): soft clouds in a blue sky, made with an
+# SVG turbulence filter so they look natural rather than drawn.
+_CLOUDS = [(150, 470, 170, 60), (420, 520, 230, 70), (760, 500, 210, 64), (1060, 470, 190, 58),
+           (300, 140, 120, 34), (900, 170, 150, 40), (620, 90, 90, 26), (1180, 300, 130, 40), (40, 300, 110, 36)]
 HERO_SKY = (
     '<svg class="hero__sky" viewBox="0 0 1200 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">'
-    '<g fill="#fff" opacity=".7">'
-    + "".join(f'<circle cx="{x}" cy="{y}" r="{r}"/>' for x, y, r in
-              [(90, 60, 1.4), (230, 120, 1), (380, 40, 1.2), (520, 90, .9), (700, 50, 1.3), (860, 110, 1),
-               (990, 40, 1.4), (1120, 90, 1), (160, 190, .8), (1050, 180, .9)])
-    + '</g>'
-    '<circle cx="1085" cy="235" r="24" fill="#d0473b" opacity=".9"/>'
-    '<g fill="#dfe7f1">'
-    '<g class="hero-cloud" opacity=".1"><ellipse cx="240" cy="300" rx="220" ry="26"/><ellipse cx="330" cy="285" rx="120" ry="20"/></g>'
-    '<g class="hero-cloud slow" opacity=".08"><ellipse cx="900" cy="330" rx="260" ry="24"/><ellipse cx="820" cy="316" rx="120" ry="18"/></g>'
-    '</g></svg>'
-)
-
-HERO_MOUNT = (
-    '<svg class="hero__mount" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">'
-    '<defs><linearGradient id="rock" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a4f6b"/>'
-    '<stop offset="1" stop-color="#1b283a"/></linearGradient>'
-    '<linearGradient id="snow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f6fa"/>'
-    '<stop offset="1" stop-color="#b9c7d8"/></linearGradient></defs>'
-    '<path d="M180 400L520 58Q560 40 600 40T680 58L1020 400z" fill="url(#rock)"/>'
-    '<path d="M520 58Q560 40 600 40T680 58L780 158 748 150 724 176 700 150 676 182 650 154 624 186 600 158 '
-    '574 188 550 154 524 180 500 150 470 168 452 150 420 158z" fill="url(#snow)"/>'
-    '<path d="M600 40L560 190M600 40L640 196M600 40L600 168" stroke="#9fb0c4" stroke-width="2" opacity=".5"/>'
-    '<path d="M0 400V300Q120 250 260 280T520 300 800 270 1040 290 1200 260V400z" fill="#16222f"/>'
-    '<g fill="#0f1823">'
-    + "".join(f'<path d="M{x} 400V{y}l14 -30 14 30V400z"/>' for x, y in
-              [(20, 330), (60, 320), (110, 340), (150, 316), (900, 330), (950, 312), (1000, 334), (1050, 320),
-               (1100, 338), (1150, 318)])
-    + '</g>'
-    '<path d="M0 400V350Q200 320 420 352T820 342 1200 340V400z" fill="#0d1520"/>'
+    '<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22598f"/>'
+    '<stop offset=".55" stop-color="#3f7fb8"/><stop offset="1" stop-color="#8dbbe0"/></linearGradient>'
+    '<filter id="cloud" x="-50%" y="-50%" width="200%" height="200%">'
+    '<feTurbulence type="fractalNoise" baseFrequency=".011" numOctaves="5" seed="7" result="n"/>'
+    '<feDisplacementMap in="SourceGraphic" in2="n" scale="90" xChannelSelector="R" yChannelSelector="G"/>'
+    '<feGaussianBlur stdDeviation="9"/></filter>'
+    '<filter id="cloudSoft" x="-50%" y="-50%" width="200%" height="200%">'
+    '<feTurbulence type="fractalNoise" baseFrequency=".02" numOctaves="4" seed="3" result="n"/>'
+    '<feDisplacementMap in="SourceGraphic" in2="n" scale="60" xChannelSelector="R" yChannelSelector="G"/>'
+    '<feGaussianBlur stdDeviation="10"/></filter></defs>'
+    '<rect width="1200" height="640" fill="url(#sky)"/>'
+    '<g class="hero-cloud slow" filter="url(#cloudSoft)" fill="#ffffff" opacity=".35">'
+    + "".join(f'<ellipse cx="{x}" cy="{y}" rx="{rx}" ry="{ry}"/>' for x, y, rx, ry in _CLOUDS[4:])
+    + '</g><g class="hero-cloud" filter="url(#cloud)" fill="#ffffff" opacity=".92">'
+    + "".join(f'<ellipse cx="{x}" cy="{y}" rx="{rx}" ry="{ry}"/>' for x, y, rx, ry in _CLOUDS[:4])
+    + '</g><g filter="url(#cloud)" fill="#eaf3fb" opacity=".85">'
+    '<ellipse cx="200" cy="620" rx="300" ry="60"/><ellipse cx="640" cy="640" rx="260" ry="50"/>'
+    '<ellipse cx="1020" cy="615" rx="300" ry="64"/></g>'
     '</svg>'
 )
 
@@ -213,7 +204,7 @@ def render_page(lang: str, page: str, data: dict[str, dict]) -> str:
 <meta property="og:description" content="{esc(p["description"])}">
 <meta property="og:locale" content="{esc(doc["og_locale"])}">
 <meta property="og:url" content="{SITE_URL}/{lang}/{fname}">
-<meta name="theme-color" content="#0d1520">
+<meta name="theme-color" content="#22598f">
 <link rel="canonical" href="{SITE_URL}/{lang}/{fname}">
 {alternates}
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
@@ -267,15 +258,20 @@ def render_hero(doc: dict, h1: str, lead: str) -> str:
         for f in h["facts"]
     )
     name = "".join(f"<span>{esc(part)}</span>" for part in h1.split(" ", 1))
-    side = f'{h["facts"][0]["value"]} · {h["facts"][1]["label"]}'
+    strip = "".join(
+        f'<li><a href="{esc(it["link"]["href"])}"><span class="strip__num">{esc(it["meta"])}</span>'
+        f'<span class="strip__title">{esc(it["title"])}</span></a></li>'
+        for it in doc["pages"]["index"]["sections"][0]["items"][:4]
+    )
     return f"""<section class="hero" aria-label="{esc(h["label"])}">
       <div class="hero__scene">
         {HERO_SKY}
-        <p class="hero__kicker">{esc(h["kicker"])}</p>
-        <h1>{name}</h1>
-        {HERO_MOUNT}
-        <span class="hero__side" aria-hidden="true">{esc(side)}</span>
-        <a class="cta" href="portfolio.html">{esc(doc["ui"]["cta"])}<span class="cta__arrow" aria-hidden="true"></span></a>
+        <div class="hero__content">
+          <p class="hero__kicker">{esc(h["kicker"])}</p>
+          <h1>{name}</h1>
+          <a class="cta" href="portfolio.html">{esc(doc["ui"]["cta"])}<span class="cta__arrow" aria-hidden="true"></span></a>
+        </div>
+        <nav class="strip" aria-label="{esc(doc["pages"]["index"]["sections"][0]["heading"])}"><ul>{strip}</ul></nav>
       </div>
       <div class="hero__intro">
         {lead}
