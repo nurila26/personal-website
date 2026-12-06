@@ -283,6 +283,14 @@
               ]
             },
             {
+              "meta": "Elective · Sem 4",
+              "title": "Responsible Digital Entrepreneurship",
+              "text": "Elective course: building digital businesses in an ethical, sustainable and socially responsible way.",
+              "tags": [
+                "Business"
+              ]
+            },
+            {
               "meta": "Sem 3–4",
               "title": "Kazakh (Russian) Language",
               "text": "Language for academic and professional communication.",
@@ -336,14 +344,42 @@
               "tags": [
                 "Security"
               ]
+            },
+            {
+              "meta": "Elective · Sem 5",
+              "title": "Soft Skills in English",
+              "text": "Elective course: communication, teamwork and presentation skills in English.",
+              "tags": [
+                "Soft skills"
+              ]
+            },
+            {
+              "meta": "Elective · Sem 5",
+              "title": "Open Source",
+              "text": "Elective course: open-source software, licences and collaborative development with Git and GitHub.",
+              "tags": [
+                "Git"
+              ]
             }
           ],
           "intro": "Courses I am taking this semester."
         },
         {
           "heading": "Projects",
-          "intro": "This website is my first public project. Further projects will be added as they are published.",
+          "intro": "Projects from my studies. The source code of StudySync is not published.",
           "items": [
+            {
+              "meta": "2026 · Web Development · team of 2",
+              "title": "StudySync",
+              "text": "A web application that helps students find study partners and prepare together for a specific course. Team project of two people: I developed the back-end in Django (data models, server logic and API), my teammate developed the Angular front-end.",
+              "tags": [
+                "Django",
+                "Python",
+                "Angular",
+                "Back-end",
+                "Teamwork"
+              ]
+            },
             {
               "meta": "2026",
               "title": "Personal website",
