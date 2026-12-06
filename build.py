@@ -35,31 +35,55 @@ LOGO_MARK = (  # logo: thin monogram "N" on a navy tile with a sky-blue dot
     '<circle cx="49" cy="45" r="3" fill="#9cc3e6"/>'
 )
 
-# Original illustration generated for this site (decorative): soft clouds in a blue sky, made with an
-# SVG turbulence filter so they look natural rather than drawn.
-_CLOUDS = [(150, 470, 170, 60), (420, 520, 230, 70), (760, 500, 210, 64), (1060, 470, 190, 58),
-           (300, 140, 120, 34), (900, 170, 150, 40), (620, 90, 90, 26), (1180, 300, 130, 40), (40, 300, 110, 36)]
-HERO_SKY = (
-    '<svg class="hero__sky" viewBox="0 0 1200 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">'
-    '<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22598f"/>'
-    '<stop offset=".55" stop-color="#3f7fb8"/><stop offset="1" stop-color="#8dbbe0"/></linearGradient>'
-    '<filter id="cloud" x="-50%" y="-50%" width="200%" height="200%">'
-    '<feTurbulence type="fractalNoise" baseFrequency=".011" numOctaves="5" seed="7" result="n"/>'
-    '<feDisplacementMap in="SourceGraphic" in2="n" scale="90" xChannelSelector="R" yChannelSelector="G"/>'
-    '<feGaussianBlur stdDeviation="9"/></filter>'
-    '<filter id="cloudSoft" x="-50%" y="-50%" width="200%" height="200%">'
-    '<feTurbulence type="fractalNoise" baseFrequency=".02" numOctaves="4" seed="3" result="n"/>'
-    '<feDisplacementMap in="SourceGraphic" in2="n" scale="60" xChannelSelector="R" yChannelSelector="G"/>'
-    '<feGaussianBlur stdDeviation="10"/></filter></defs>'
-    '<rect width="1200" height="640" fill="url(#sky)"/>'
-    '<g class="hero-cloud slow" filter="url(#cloudSoft)" fill="#ffffff" opacity=".35">'
-    + "".join(f'<ellipse cx="{x}" cy="{y}" rx="{rx}" ry="{ry}"/>' for x, y, rx, ry in _CLOUDS[4:])
-    + '</g><g class="hero-cloud" filter="url(#cloud)" fill="#ffffff" opacity=".92">'
-    + "".join(f'<ellipse cx="{x}" cy="{y}" rx="{rx}" ry="{ry}"/>' for x, y, rx, ry in _CLOUDS[:4])
-    + '</g><g filter="url(#cloud)" fill="#eaf3fb" opacity=".85">'
-    '<ellipse cx="200" cy="620" rx="300" ry="60"/><ellipse cx="640" cy="640" rx="260" ry="50"/>'
-    '<ellipse cx="1020" cy="615" rx="300" ry="64"/></g>'
-    '</svg>'
+# Original illustration drawn for this site (decorative): two koi — one light, one dark — swimming in a
+# circle among line-drawn blossoms and thin red lines of mist. Inspired by the owner's reference, not traced.
+_KOI_BODY = ("M0 2C26-26 80-34 118-18C136-11 147-3 150 4C145 12 132 17 114 19C80 22 36 28 0 12Z")
+_KOI_TAIL = ("M6 5C-26-22-74-36-124-14C-90-14-58-2-36 6C-66 14-98 32-130 56C-86 46-44 32 6 11Z")
+_KOI_FINS = ("M52-23C62-44 84-45 99-19M112 18C110 36 96 44 84 45C92 34 98 26 104 19M74 24C70 40 58 48 46 50C52 40 58 32 62 26")
+_KOI_LINES = ("M-20 4C-60-10-90-14-118-12M-24 8C-60 18-92 34-122 50M-14 2C-50-20-80-28-110-26M-16 10C-52 26-80 42-104 54")
+
+
+def _koi(x: float, y: float, rot: float, scale: float, body: str, line: str, cls: str) -> str:
+    return (f'<g class="{cls}" transform="translate({x} {y}) rotate({rot}) scale({scale})">'
+            + "".join(
+                f'<path d="M6 6C-28 {-22 + i * 11} -72 {-34 + i * 17} -{132 + (i % 2) * 18} {-30 + i * 22}'
+                f'C-92 {-14 + i * 15} -52 {-2 + i * 7} 6 10Z" fill="{body}" opacity="{.35 + (i % 3) * .15:.2f}"/>'
+                for i in range(6))
+            + f'<path d="{_KOI_LINES}" stroke="{line}" stroke-width="1" fill="none" opacity=".7"/>'
+            f'<path d="{_KOI_BODY}" fill="{body}" stroke="{line}" stroke-width="1.2"/>'
+            f'<path d="{_KOI_FINS}" fill="{body}" stroke="{line}" stroke-width="1.2" opacity=".9"/>'
+            f'<path d="M118-6C124 2 124 10 118 16" stroke="{line}" stroke-width="1" fill="none"/>'
+            f'<circle cx="132" cy="1" r="2.6" fill="{line}"/>'
+            + "".join(f'<path d="M{40 + i * 14} {-8 + (i % 2) * 6}q5 4 0 8" stroke="{line}" stroke-width=".8" fill="none" opacity=".6"/>'
+                      for i in range(5))
+            + '</g>')
+
+
+def _blossom(x: float, y: float, r: float, rot: float) -> str:
+    petal = f"M0 0C{-r * .55:.1f} {-r * .35:.1f} {-r * .5:.1f} {-r:.1f} 0 {-r:.1f}C{r * .5:.1f} {-r:.1f} {r * .55:.1f} {-r * .35:.1f} 0 0Z"
+    petals = "".join(f'<path d="{petal}" transform="rotate({i * 72})"/>' for i in range(5))
+    stamens = "".join(
+        f'<path d="M0 0L{r * .45 * c:.1f} {r * .45 * s_:.1f}"/><circle cx="{r * .45 * c:.1f}" cy="{r * .45 * s_:.1f}" r="1.3" fill="#ece6da"/>'
+        for c, s_ in [(.9, -.4), (.3, -.95), (-.6, -.75), (-.95, .1), (.6, .7)])
+    return (f'<g transform="translate({x} {y}) rotate({rot})" fill="#0f1a28" stroke="#d9d2c4" stroke-width="1.3" '
+            f'stroke-linejoin="round">{petals}<g stroke-width="1">{stamens}</g></g>')
+
+
+_MIST = ["M470 440c18-36 30-6 42-44s22-58 40-22 22 48 42 12 28-72 54-44 18 62 44 30 34-92 60-62 24 72 50 40 30-52 56-30 18 42 40 20 26-64 48-40 20 50 44 26",
+         "M492 470c16-30 28-4 40-38s20-50 38-18 22 42 40 8 26-62 50-36 18 54 42 26 32-80 56-54 22 62 46 34 28-46 52-26 18 36 38 18",
+         "M640 270c12-22 22-2 32-26s18-36 30-10 18 30 32 4 20-40 36-20"]
+
+HERO_ART = (
+    '<svg class="hero__sky" viewBox="0 0 1200 640" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" focusable="false">'
+    '<g fill="none" stroke="#c2453a" stroke-linecap="round">'
+    + "".join(f'<path d="{d}" stroke-width="7" stroke-dasharray="1 4" opacity=".45"/><path d="{d}" stroke-width="1" opacity=".7"/>'
+              for d in _MIST)
+    + '</g>'
+    + _koi(690, 230, -12, 1.55, "#e9e4da", "#ffffff", "koi koi--light")
+    + _koi(1010, 470, 168, 1.6, "#1d2d42", "#8fa7c2", "koi koi--dark")
+    + _blossom(600, 190, 34, 10) + _blossom(1080, 220, 30, -20) + _blossom(780, 500, 36, 30)
+    + _blossom(1150, 430, 26, 5) + _blossom(560, 520, 22, -15)
+    + '</svg>'
 )
 
 
@@ -266,6 +290,7 @@ def render_hero(doc: dict, h1: str, lead: str) -> str:
     )
     return f"""<section class="hero" aria-label="{esc(h["label"])}">
       <div class="hero__scene">
+        {HERO_ART}
         <div class="hero__content">
           <p class="hero__kicker">{esc(h["kicker"])}</p>
           <h1>{name}</h1>
